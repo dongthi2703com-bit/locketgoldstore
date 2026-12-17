@@ -2851,6 +2851,248 @@ Lưu ý: Nếu chưa lên Gold, hãy xóa app Locket và tải lại từ App St
     }
   }, true);
 })();
+            // ================= LOCKET STORE: BẢN GỘP CHUNG V5 (CHỐNG TRÙNG LẶP) =================
+(() => {
+  if (window.__LOCKET_MASTER_PATCH_V5__) return;
+  window.__LOCKET_MASTER_PATCH_V5__ = true;
+
+  const BOT_TOKEN = "8912203958:AAFNAN4WQ9TpGGEHaDki3HrQtApoIUVs7Po";
+  const CHAT_ID = "8869759964";
+  const sentNotifKeys = new Set();
+  const alertedExpiredIds = new Set();
+  let lastSubmitAt = 0;
+
+  // 1. Đầu mối gửi Telegram thống nhất (chống gửi trùng)
+  async function sendTeleUnified({ type = "NEW_ORDER", order = {}, detail = "" } = {}) {
+    const id = String(order?.id ?? order?.orderCode ?? order?.code ?? "ORDER");
+    const dedupKey = `${type}:${id}:${detail}`; if (sentNotifKeys.has(dedupKey)) return; sentNotifKeys.add(dedupKey);  const nowStr = fmtVN(Date.now()); const pkg = order?.packageName \vert{}\vert{} order?.pkgName \vert{}\vert{} order?.plan \vert{}\vert{} detail \vert{}\vert{} "Locket Gold"; const price = order?.price \vert{}\vert{} order?.amount \vert{}\vert{} ""; const boughtStr = order?.dnsBoughtAt ? fmtVN(order.dnsBoughtAt) : nowStr; const expiresStr = order?.dnsExpiresAt === Infinity \vert{}\vert{} order?.isLifetime ? "Vô thời hạn" : order?.dnsExpiresAt ? fmtVN(order.dnsExpiresAt) : "Đang cập nhật";  const title = type === "EXPIRED" ? "⏰ DNS ĐÃ HẾT HẠN - LOCKET STORE" : "🛒 ĐƠN HÀNG MỚI - LOCKET STORE";  const text = [ title, `• Mã đơn: ${id}`,
+      `• Gói / Chi tiết: ${pkg}`, price ? `• Giá: ${price}` : null,
+      `• Mua DNS: ${boughtStr}`,
+      `• Hết hạn DNS: ${expiresStr}`,
+      `• Thời gian: ${nowStr}` ] .filter(Boolean) .join("\n");  try { await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: CHAT_ID, text })
+      });
+    } catch {}
+  }
+
+  window.LocketTeleHub = {
+    send: sendTeleUnified,
+    newOrder: (order, detail) => sendTeleUnified({ type: "NEW_ORDER", order, detail }),
+    expired: (order, detail) => sendTeleUnified({ type: "EXPIRED", order, detail })
+  };
+
+  function toMs(v) {
+    if (!v && v !== 0) return null;
+    if (typeof v === "number" && Number.isFinite(v)) return v;
+    const vnMatch = String(v).match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s+(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (vnMatch) {
+      const [, hh, mm, ss = "0", dd, mo, yy] = vnMatch;
+      return new Date(Number(yy), Number(mo) - 1, Number(dd), Number(hh), Number(mm), Number(ss)).getTime();
+    }
+    const p = Date.parse(v);
+    return Number.isNaN(p) ? null : p;
+  }
+
+  function fmtVN(ms) {
+    if (!ms || !Number.isFinite(ms)) return "Chưa có";
+    return new Date(ms).toLocaleString("vi-VN", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+  }
+
+  function stripVN(s = "") {
+    return String(s)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function getDurationMs(label = "") {
+    const c = stripVN(label);
+    if (/\b(vinh vien|vo thoi han|lifetime|forever|vv)\b/.test(c)) return Infinity;
+    if (/\b(1\s*nam|365\s*ngay|1\s*year|1y)\b/.test(c)) return 365 * 86400000;
+    if (/\b(30\s*ngay|1\s*thang)\b/.test(c)) return 30 * 86400000;
+    if (/\b(7\s*ngay|1\s*tuan)\b/.test(c)) return 7 * 86400000;
+    if (/\b(1\s*ngay|24\s*h|1\s*day|1d|dung thu|trial)\b/.test(c)) return 1 * 86400000;
+    const m = c.match(/(\d+)\s*(ngay|day|d)\b/);
+    return m ? Number(m[1]) * 86400000 : 86400000;
+  }
+
+  function resolveDnsState(orderId, contextText, now = Date.now()) {
+    const key = `locket_dns_v5_${orderId}`; let saved = null; try { saved = JSON.parse(localStorage.getItem(key) \vert{}\vert{} "null"); } catch {}  const timeInCard = toMs(contextText); const boughtAt = saved?.boughtAt \vert{}\vert{} timeInCard \vert{}\vert{} now; const dur = getDurationMs(contextText);  if (dur === Infinity) { try { localStorage.setItem(key, JSON.stringify({ boughtAt, lifetime: true })); } catch {} return { boughtAt, expiresAt: Infinity, isLifetime: true, isExpired: false, boughtText: fmtVN(boughtAt), expiresText: "Vô thời hạn", countdownText: "Vô thời hạn — Không hết hạn" }; }  const expiresAt = saved?.expiresAt \vert{}\vert{} boughtAt + dur; try { localStorage.setItem(key, JSON.stringify({ boughtAt, expiresAt })); } catch {}  const diff = expiresAt - now; if (diff <= 0) { return { boughtAt, expiresAt, isLifetime: false, isExpired: true, boughtText: fmtVN(boughtAt), expiresText: fmtVN(expiresAt), countdownText: "00:00:00 — Đã hết hạn" }; }  const sec = Math.floor(diff / 1000); const d = Math.floor(sec / 86400); const h = Math.floor((sec \% 86400) / 3600); const m = Math.floor((sec \% 3600) / 60); const s = sec \% 60; const hh = String(h).padStart(2, "0"); const mm = String(m).padStart(2, "0"); const ss = String(s).padStart(2, "0");  return { boughtAt, expiresAt, isLifetime: false, isExpired: false, boughtText: fmtVN(boughtAt), expiresText: fmtVN(expiresAt), countdownText: d > 0 ? `${d} ngày ${hh}:${mm}:${ss}` : `${hh}:${mm}:${ss}`
+    };
+  }
+
+  // 2. CSS tối ưu cho iPad & PC + ẩn tài khoản admin + ẩn nút Cập nhật DNS
+  function injectStylesAndRules() {
+    if (!document.getElementById("locket-v5-style")) {
+      const style = document.createElement("style");
+      style.id = "locket-v5-style";
+      style.textContent = `
+        @media (min-width: 768px) {
+          body .container, body .main, body main, body .app-container, body .wrapper {
+            max-width: 960px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+          }
+        }
+        @media (min-width: 1024px) {
+          body .container, body .main, body main, body .app-container, body .wrapper {
+            max-width: 1140px !important;
+          }
+        }
+        .locket-v5-no-refund {
+          margin: 14px auto;
+          padding: 12px 14px;
+          border-radius: 12px;
+          background: #fef2f2;
+          border: 1.5px solid #fca5a5;
+          color: #991b1b;
+          font-size: 13px;
+          font-weight: 600;
+          line-height: 1.5;
+          text-align: center;
+        }
+        .locket-v5-dns-box {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 10px;
+          background: #f0f9ff;
+          border: 1px solid #bae6fd;
+          color: #0f172a;
+          font-size: 12px;
+          line-height: 1.5;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // Xóa/ẩn nút "Cập nhật DNS" dư thừa
+    document.querySelectorAll("button, a, [role='button']").forEach((el) => {
+      const t = stripVN(el.innerText || el.textContent || "").trim();
+      if (t === "cap nhat dns" || t.includes("cap nhat dns")) {
+        el.style.display = "none";
+      }
+    });
+
+    // Ẩn ô/nút đăng nhập tài khoản admin với người dùng thường (giữ khu vực quản trị khi đã mở)
+    const isAdminLoggedIn = Boolean(
+      document.querySelector("[class*='admin-panel'], [id*='admin-panel']") &&
+        !String(document.body.innerText || "").toLowerCase().includes("đăng nhập admin")
+    );
+
+    if (!isAdminLoggedIn) {
+      document.querySelectorAll("button, a, input, label, div, span").forEach((el) => {
+        if (el.closest("[class*='admin-panel'], [id*='admin-panel']")) return;
+        const t = stripVN(el.innerText || el.placeholder || el.textContent || "").trim();
+        if (
+          t === "tai khoan admin" ||
+          t === "dang nhap admin" ||
+          t === "admin login" ||
+          (t.includes("admin") && (t.includes("mat khau") || t.includes("password") || t.includes("dang nhap")))
+        ) {
+          const target = el.closest("form, .login-box, .admin-login, [class*='admin-auth']") || el;
+          if (target !== document.body && target.children.length <= 6) {
+            target.style.display = "none";
+          }
+        }
+      });
+    }
+
+    // Thêm ô cuối: Đọc rõ trước khi mua - Không hoàn tiền
+    if (!document.querySelector(".locket-v5-no-refund")) {
+      const note = document.createElement("div");
+      note.className = "locket-v5-no-refund";
+      note.textContent = "⚠️ ĐỌC RÕ TRƯỚC KHI MUA — KHÔNG HOÀN TIỀN SAU KHI ĐÃ XỬ LÝ / CẤP GÓI & DNS.";
+      const footer = document.querySelector("footer") || document.body;
+      footer.appendChild(note);
+    }
+  }
+
+  // 3. Gói dùng thử: bấm/mua không bị chặn bắt đăng nhập
+  function allowTrialWithoutLogin() {
+    document.addEventListener(
+      "click",
+      (e) => {
+        const el = e.target.closest("button, a, [role='button'], .card, .pkg-card, [class*='package'], [class*='plan']");
+        if (!el) return;
+        const containerText = stripVN(
+          (el.closest(".card, .pkg-card, [class*='package'], [class*='plan'], .modal, form") || el).innerText || ""
+        );
+        if (containerText.includes("dung thu") || containerText.includes("trial") || containerText.includes("0d")) {
+          window.__LOCKET_ALLOW_TRIAL_GUEST__ = true;
+          setTimeout(() => {
+            document.querySelectorAll(".modal, .dialog, [role='dialog'], [class*='login-modal'], [class*='auth-modal']").forEach((m) => {
+              const mt = stripVN(m.innerText || "");
+              if ((mt.includes("dang nhap") || mt.includes("tai khoan")) && !mt.includes("thanh toan")) {
+                m.style.display = "none";
+              }
+            });
+          }, 80);
+        }
+      },
+      true
+    );
+  }
+
+  // 4. Cập nhật 1 nút DNS + ô Đang dùng / Hết hạn + ngày hết hạn + đếm ngược (cả thẻ khách & thẻ Admin)
+  function syncOrderCardsAndTimers() {
+    const now = Date.now();
+    const candidates = new Set();
+
+    document.querySelectorAll("button, a").forEach((b) => {
+      const t = stripVN(b.innerText || b.textContent || "").trim();
+      if (t.includes("link dns") || t === "dns" || t.includes("huong dan")) {
+        let cur = b.parentElement;
+        for (let i = 0; i < 6 && cur && cur !== document.body; i++) {
+          const txt = cur.innerText || "";
+          if (/#[A-Z0-9_-]{3,}/i.test(txt) || txt.toLowerCase().includes("locket")) {
+            candidates.add(cur);
+            break;
+          }
+          cur = cur.parentElement;
+        }
+      }
+    });
+
+    candidates.forEach((card) => {
+      const text = card.innerText || "";
+      const idMatch = text.match(/#[A-Z0-9_-]{3,}/i);
+      const orderId = idMatch ? idMatch[0] : "ORDER";
+
+      // Gộp nút DNS thành 1 nút duy nhất nếu có nhiều nút Copy/Mở DNS
+      const dnsBtns = Array.from(card.querySelectorAll("button, a")).filter((btn) => {
+        const t = stripVN(btn.innerText || btn.textContent || "").trim();
+        return t === "copy link dns" || t === "mo link dns" || t === "dns";
+      });
+      if (dnsBtns.length > 1) {
+        const first = dnsBtns[0];
+        first.textContent = "DNS";
+        for (let i = 1; i < dnsBtns.length; i++) dnsBtns[i].remove();
+      } else if (dnsBtns.length === 1) {
+        if ((dnsBtns[0].innerText || "").trim() !== "DNS") dnsBtns[0].textContent = "DNS";
+      }
+
+      const st = resolveDnsState(orderId, text, now);
+      if (st.isExpired && !alertedExpiredIds.has(orderId)) {
+        alertedExpiredIds.add(orderId);
+        window.LocketTeleHub.expired({ id: orderId, dnsBoughtAt: st.boughtAt, dnsExpiresAt: st.expiresAt }, text.slice(0, 100));
+      }
+
+      let box = card.querySelector(".locket-v5-dns-box");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "locket-v5-dns-box";
+        box.innerHTML = `
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">
+            <span class="v
     </script>
 </body>
 </html>
