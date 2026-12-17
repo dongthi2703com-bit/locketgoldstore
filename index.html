@@ -2735,6 +2735,122 @@ Lưu ý: Nếu chưa lên Gold, hãy xóa app Locket và tải lại từ App St
     updateDnsTimers();
   }
 })();
+        // ================= LOCKET STORE: BẮT NÚT "TÔI ĐÃ CHUYỂN KHOẢN – GỬI ĐƠN" =================
+(() => {
+  if (window.__LOCKET_PAY_SUBMIT_HOOK__) return;
+  window.__LOCKET_PAY_SUBMIT_HOOK__ = true;
+
+  const BOT_TOKEN = "8912203958:AAFNAN4WQ9TpGGEHaDki3HrQtApoIUVs7Po";
+  const CHAT_ID = "8869759964";
+  const sentPayKeys = new Set();
+  let lastPayClick = 0;
+
+  function extractCheckoutInfo(btn) {
+    const root = btn.closest(".modal, .dialog, .popup, .drawer, form, [role='dialog']") || document.body;
+    const text = (root.innerText || "").replace(/\s+/g, " ").trim();
+
+    const pkgMatch = text.match(/Gói đã chọn:\s*(.+?)(?=\s*Số lượng|\s*Tạm tính|\s*Tổng tiền|$)/i);
+    const totalMatch = text.match(/Tổng tiền chuyển khoản:\s*([0-9.,]+đ?)/i);
+    const accMemberMatch = text.match(/Tài khoản\s+"([^"]+)"/i);
+    const accInput = root.querySelector("input[placeholder*='Locket'], input[placeholder*='Acc'], input[type='text']:not([placeholder*='giảm giá'])");
+    const accVal = (accInput && accInput.value ? accInput.value.trim() : "") || (accMemberMatch ? accMemberMatch[1] : "");
+
+    const qtyEl = root.querySelector("input[type='number']");
+    let qty = qtyEl ? qtyEl.value : "";
+    if (!qty) {
+      const qtyMatch = text.match(/Số lượng tài khoản Locket:\s*[-+]?\s*(\d+)/i);
+      qty = qtyMatch ? qtyMatch[1] : "1";
+    }
+
+    return {
+      packageName: pkgMatch ? pkgMatch[1].trim() : "Locket Gold",
+      qty,
+      price: totalMatch ? totalMatch[1].trim() : "",
+      account: accVal || "Chưa nhập",
+      rawSummary: [
+        pkgMatch ? `Gói: ${pkgMatch[1].trim()}` : null,
+        `SL: ${qty}`,
+        totalMatch ? `Tổng: ${totalMatch[1].trim()}` : null,
+        `TK/Acc: ${accVal || "Chưa nhập"}`
+      ].filter(Boolean).join(" | ")
+    };
+  }
+
+  async function dispatchOrderTele(info) {
+    const key = `${info.packageName}|${info.qty}|${info.price}|${info.account}|${Math.floor(Date.now() / 4000)}`;
+    if (sentPayKeys.has(key)) return;
+    sentPayKeys.add(key);
+
+    const nowMs = Date.now();
+    const orderObj = {
+      id: "DH" + String(nowMs).slice(-6),
+      packageName: info.packageName,
+      price: info.price,
+      account: info.account,
+      createdAt: nowMs,
+      dnsBoughtAt: nowMs
+    };
+
+    if (typeof window.calcDns === "function") {
+      window.calcDns(orderObj, nowMs);
+    } else {
+      const lower = info.packageName.toLowerCase();
+      if (lower.includes("vĩnh viễn") || lower.includes("vinh vien")) {
+        orderObj.dnsExpiresAt = Infinity;
+      } else if (lower.includes("năm") || lower.includes("nam") || lower.includes("365")) {
+        orderObj.dnsExpiresAt = nowMs + 365 * 86400000;
+      } else {
+        orderObj.dnsExpiresAt = nowMs + 1 * 86400000;
+      }
+    }
+
+    if (window.LocketTeleHub && typeof window.LocketTeleHub.send === "function") {
+      await window.LocketTeleHub.send({
+        type: "NEW_ORDER",
+        order: orderObj,
+        extra: info.rawSummary
+      });
+      return;
+    }
+
+    const boughtStr = new Date(orderObj.dnsBoughtAt).toLocaleString("vi-VN");
+    const expiresStr =
+      orderObj.dnsExpiresAt === Infinity
+        ? "Vô thời hạn"
+        : new Date(orderObj.dnsExpiresAt).toLocaleString("vi-VN");
+
+    const msg = [
+      "🛒 ĐƠN HÀNG MỚI - LOCKET STORE",
+      `• Mã đơn: ${orderObj.id}`,
+      `• Gói: ${orderObj.packageName} (SL: ${info.qty})`,
+      info.price ? `• Tổng tiền: ${info.price}` : null,
+      `• Tài khoản / Acc: ${info.account}`,
+      `• Mua DNS: ${boughtStr}`,
+      `• Hết hạn DNS: ${expiresStr}`
+    ].filter(Boolean).join("\n");
+
+    try {
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: CHAT_ID, text: msg })
+      });
+    } catch {}
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, [role='button'], input[type='submit']");
+    if (!btn) return;
+    const label = (btn.innerText || btn.value || btn.textContent || "").toLowerCase();
+    if (label.includes("gửi đơn") || label.includes("đã chuyển khoản")) {
+      const now = Date.now();
+      if (now - lastPayClick < 1500) return;
+      lastPayClick = now;
+      const info = extractCheckoutInfo(btn);
+      dispatchOrderTele(info);
+    }
+  }, true);
+})();
     </script>
 </body>
 </html>
