@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locket Store — Locket Gold Chính Hãng</title>
+  <style>
+    :root {
+      --bg-sky: #e7f4ff;
+      --bg-card: #ffffff;
+      --accent-pink: #ff6fa5;
+      --accent-pink-soft: #ffe6f0;
+      --accent-yellow: #ffd447;
+      --accent-yellow-soft: #fff6cf;
+      --accent-blue: #2589ff;
+      --accent-green: #16a34a;
+      --text-main: #1b2838;
+      --text-muted: #5c6f82;
+      --border-soft: #cfe5fa;
+      --shadow-card: 0 8px 24px rgba(37, 137, 255, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #dff0ff 0%, var(--bg-sky) 55%, #f3f9ff 100%);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: 0 4px 14px rgba(37, 137, 255, 0.06);
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-yellow-soft);
+      color: #6b4e00;
+      border: 1px solid #f5d86c;
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    button:active, .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .btn-pink {
+      background: var(--accent-pink);
+      color: #fff;
+    }
+
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: #261d00;
+    }
+
+    .btn-green {
+      background: var(--accent-green);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: #eef6ff;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .hero {
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      margin-top: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      color: #0f4c81;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .trial-box {
+      background: var(--accent-yellow-soft);
+      border: 1.5px dashed #eab308;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .trial-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #5c4200;
+    }
+
+    .trial-desc {
+      font-size: 13px;
+      color: #6f5308;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .plan-card {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1.5px solid var(--border-soft);
+      background: #f9fcff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-card.hot {
+      background: var(--accent-pink-soft);
+      border-color: #ff9ec2;
+    }
+
+    .plan-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #b4235a;
+      margin-bottom: 6px;
+    }
+
+    .plan-name {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .plan-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0b57d0;
+      margin: 4px 0 8px;
+    }
+
+    .plan-card.hot .plan-price {
+      color: #c2185b;
+    }
+
+    .feature-list {
+      list-style: none;
+      font-size: 13px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .caption-box {
+      background: var(--accent-yellow-soft);
+      border: 1px solid #f3d263;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+    }
+
+    .stepper button {
+      padding: 4px 10px;
+      font-size: 14px;
+    }
+
+    .stepper span {
+      min-width: 26px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    textarea, input, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #bdd9f5;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    textarea:focus, input:focus, select:focus {
+      outline: 2px solid rgba(37, 137, 255, 0.25);
+      border-color: var(--accent-blue);
+    }
+
+    .gifts-banner {
+      background: linear-gradient(90deg, var(--accent-pink-soft), var(--accent-yellow-soft));
+      border: 1px solid #f7c6da;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .gift-pill {
+      background: #fff;
+      border: 1px solid #e6eef8;
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .orders-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .order-item {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      background: #fcfdff;
+      font-size: 13px;
+    }
+
+    .order-item.trial-row {
+      background: #ecfdf5;
+      border-color: #86efac;
+    }
+
+    .order-item.paid-row {
+      background: #fefce8;
+      border-color: #fde047;
+    }
+
+    .admin-panel {
+      display: none;
+      border: 2px solid #93c5fd;
+      background: #f4f9ff;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border-soft);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .bank-box {
+      background: #eef6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .warn-text {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      margin: 10px 0;
+    }
+
+    .zalo-float {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 30;
+      background: #0068ff;
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 20px rgba(0, 104, 255, 0.35);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .summary-total {
+      font-size: 16px;
+      font-weight: 800;
+      color: #b4235a;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 6px;
+      margin-top: 6px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-group" id="guestNav">
+        <button class="btn-primary" onclick="openModal('authModal', 'login')">Đăng nhập</button>
+        <button class="btn-soft" onclick="openModal('authModal', 'register')">Đăng ký</button>
+        <button class="btn-yellow" onclick="openModal('loyaltyModal')">Ưu đãi</button>
+        <button class="btn-soft" onclick="openModal('adminLoginModal')">Admin</button>
+      </div>
+
+      <div class="topbar-group" id="memberNav" style="display:none;">
+        <span class="badge-status" id="memberBadge">Thành viên • 0/10 đơn</span>
+        <button class="btn-yellow" onclick="openModal('loyaltyModal')">Ưu đãi</button>
+        <button class="btn-soft" onclick="logoutMember()">Đăng xuất</button>
+      </div>
+
+      <div class="topbar-group" id="adminNav" style="display:none;">
+        <span class="badge-status">Chế độ Admin</span>
+        <button class="btn-primary" onclick="toggleAdminPanel(true)">Bảng Quản Trị Admin</button>
+        <button class="btn-danger" onclick="logoutAdmin()">Thoát Admin</button>
+      </div>
+    </header>
+
+    <!-- Hero & Trial -->
+    <section class="hero">
+      <h1>Locket Store</h1>
+      <p class="hero-sub">Locket Gold chính hãng • Uy tín • Giá siêu tốt</p>
+      <div class="trial-box">
+        <div>
+          <div class="trial-title">Dùng thử 1 ngày — Miễn phí 0đ</div>
+          <div class="trial-desc">Trải nghiệm full tính năng Locket Gold trong 24h (yêu cầu đăng nhập)</div>
+        </div>
+        <button class="btn-green" onclick="handleTrialClick()">Dùng thử</button>
+      </div>
+    </section>
+
+    <!-- Main Packages -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>Chọn Gói Locket Gold</span>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div>
+            <div class="plan-name">👑 Locket Gold iOS</div>
+            <div style="font-weight:700; color:#2589ff; margin-top:2px;">1 Năm</div>
+            <div class="plan-price">39.000đ</div>
+            <ul class="feature-list">
+              <li>✓ Có mic khi quay video</li>
+              <li>✓ Quay video lên đến 60 giây</li>
+              <li>✓ Nhiều filter đa dạng</li>
+              <li>✓ AI thông minh hỗ trợ ảnh &amp; sticker</li>
+              <li>✓ Photobook tạo album ảnh</li>
+              <li>✓ Tặng kèm bộ 5 app VIP</li>
+            </ul>
+          </div>
+          <button class="btn-primary" onclick="openCheckout('1 Năm', 39000)">Chọn Gói 1 Năm</button>
+        </div>
+
+        <div class="plan-card hot">
+          <div>
+            <span class="plan-tag">👑 Locket Gold HOT NHẤT</span>
+            <div class="plan-name">Vĩnh Viễn</div>
+            <div class="plan-price">59.000đ</div>
+            <ul class="feature-list">
+              <li>✓ Có mic khi quay video</li>
+              <li>✓ Quay video lên đến 60 giây</li>
+              <li>✓ Nhiều filter đa dạng</li>
+              <li>✓ AI thông minh hỗ trợ ảnh &amp; sticker</li>
+              <li>✓ Photobook tạo album ảnh</li>
+              <li>✓ Tặng kèm bộ 5 app VIP</li>
+            </ul>
+          </div>
+          <button class="btn-pink" onclick="openCheckout('Vĩnh Viễn', 59000)">Chọn Vĩnh Viễn</button>
+        </div>
+      </div>
+
+      <!-- Standalone Caption Box -->
+      <div class="caption-box">
+        <div class="row-flex" style="justify-content:space-between;">
+          <div>
+            <div style="font-weight:800; font-size:15px;">Gói Caption — 7.000đ/gói</div>
+            <div class="muted">Mua kèm Locket Gold chỉ 5.000đ/gói (tối đa 20 gói)</div>
+          </div>
+          <div class="row-flex">
+            <div class="stepper">
+              <button class="btn-soft" onclick="changeStandaloneCaption(-1)">−</button>
+              <span id="standaloneCaptionQty">1</span>
+              <button class="btn-soft" onclick="changeStandaloneCaption(1)">+</button>
+            </div>
+            <button class="btn-yellow" onclick="buyStandaloneCaption()">Chọn mua</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:10px; margin-bottom:0;">
+          <div class="row-flex" style="justify-content:space-between; margin-bottom:4px;">
+            <label class="form-label" style="margin:0;">✍️ Ghi chú Caption (1 ghi chú là 1 dòng — tối đa 20 dòng)</label>
+            <span class="muted" id="standaloneCaptionCounter">0 / 20</span>
+          </div>
+          <textarea id="standaloneCaptionNotes" rows="3" placeholder="Nhập mỗi ghi chú Caption trên 1 dòng..." oninput="updateStandaloneCaptionCounter()"></textarea>
+        </div>
+      </div>
+
+      <!-- Gifts Banner -->
+      <div class="gifts-banner">
+        <div style="font-weight:800; font-size:15px;">⭐ Quà tặng — Áp dụng cho cả 2 gói ! ⭐</div>
+        <div class="gifts-grid">
+          <div class="gift-pill">YouTube<br /><span class="muted">Premium</span></div>
+          <div class="gift-pill">Spotify<br /><span class="muted">Premium</span></div>
+          <div class="gift-pill">Wink<br /><span class="muted">VIP</span></div>
+          <div class="gift-pill">SoundCloud<br /><span class="muted">Go+</span></div>
+          <div class="gift-pill">Duolingo<br /><span class="muted">Super</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Orders Section -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>📦 Đơn Hàng Của Bạn</span>
+        <div class="row-flex">
+          <span class="badge-status" id="orderProgressBadge">0/10 đơn</span>
+          <button class="btn-soft" onclick="syncFromFirebase(true)">🔄 Làm mới</button>
+        </div>
+      </div>
+      <p class="muted" style="margin-bottom:10px;">Theo dõi trạng thái duyệt đơn và nhận Link DNS trực tiếp bên dưới.</p>
+      <div class="orders-list" id="userOrdersList">
+        <div class="muted">Chưa có đơn hàng nào được hiển thị.</div>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section class="section-card admin-panel" id="adminPanel">
+      <div class="section-title">
+        <span>🛡️ Quản Trị Admin — Locket Store</span>
+        <div class="row-flex">
+          <span class="badge-status" id="firebaseSyncBadge">Firebase Realtime Online • Đồng bộ</span>
+          <button class="btn-soft" onclick="syncFromFirebase(true)">🔄 Đồng bộ</button>
+          <button class="btn-danger" onclick="toggleAdminPanel(false)">Thoát</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="btn-primary" id="tabPendingBtn" onclick="switchAdminTab('pending')">⏳ Đơn Chưa Duyệt (<span id="pendingCount">0</span>)</button>
+        <button class="btn-green" id="tabApprovedBtn" onclick="switchAdminTab('approved')">✅ Đơn Đã Duyệt (<span id="approvedCount">0</span>)</button>
+        <button class="btn-yellow" id="tabCouponsBtn" onclick="switchAdminTab('coupons')">🎟️ <span id="couponCountText">50</span> Mã Giảm 10%</button>
+        <button class="btn-soft" id="tabMembersBtn" onclick="switchAdminTab('members')">👥 Thành Viên</button>
+      </div>
+
+      <div id="adminPendingView">
+        <p class="muted" style="margin-bottom:8px;">⏳ Đơn Chưa Duyệt — Dán Link DNS và bấm Duyệt &amp; Gửi DNS • 🟩 Xanh lá: Dùng thử 0đ • 🟨 Vàng nhạt: Khách mua gói</p>
+        <div class="orders-list" id="adminPendingList"></div>
+      </div>
+
+      <div id="adminApprovedView" style="display:none;">
+        <div class="orders-list" id="adminApprovedList"></div>
+      </div>
+
+      <div id="adminCouponsView" style="display:none;">
+        <div class="row-flex" style="margin-bottom:10px;">
+          <button class="btn-yellow" onclick="generate50Coupons()">🔄 Tạo mới 50 mã ngẫu nhiên</button>
+          <span class="muted">Mỗi mã giảm 10% dùng 1 lần cho đơn mua gói.</span>
+        </div>
+        <div class="orders-list" id="adminCouponsList"></div>
+      </div>
+
+      <div id="adminMembersView" style="display:none;">
+        <div class="orders-list" id="adminMembersList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Zalo Support Button -->
+  <a class="zalo-float" href="https://zalo.me/0877022700" target="_blank" rel="noopener noreferrer">
+    <span>alo</span>
+    <span>Hỗ trợ qua Zalo</span>
+  </a>
+
+  <!-- Loyalty Modal -->
+  <div class="modal-backdrop" id="loyaltyModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🎁 Ưu Đãi Tích Lũy 10 Đơn</h3>
+        <button class="btn-soft" onclick="closeModal('loyaltyModal')">✕</button>
+      </div>
+      <p style="font-weight:700; margin-bottom:8px;" id="loyaltyProgressText">Tiến độ của bạn: 0 / 10 đơn đã duyệt</p>
+      <p class="muted" style="margin-bottom:6px;">Khi tài khoản tích lũy đủ 10 đơn đã duyệt trên hệ thống, bạn hãy chủ động bấm liên hệ Zalo Admin để nhận mã giảm giá 10% cho đơn tiếp theo.</p>
+      <p class="muted" style="margin-bottom:14px;">Sau khi Admin gửi mã giảm giá, hệ thống sẽ trừ 10 đơn để bạn tiếp tục tích lũy lượt mới.</p>
+      <div class="row-flex" style="justify-content:space-between;">
+        <a class="btn btn-primary" href="https://zalo.me/0877022700" target="_blank" rel="noopener noreferrer">💬 Nhắn Zalo Admin nhận mã giảm 10%</a>
+        <button class="btn-soft" onclick="closeModal('loyaltyModal')">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Login / Register) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Tài Khoản Thành Viên</h3>
+        <button class="btn-soft" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <p class="muted" id="authNotice" style="margin-bottom:10px;">⚡ Vui lòng đăng ký và đăng nhập tài khoản để trải nghiệm dùng thử 1 ngày.</p>
+
+      <div class="admin-tabs">
+        <button class="btn-primary" id="authTabLogin" onclick="switchAuthTab('login')">Đăng nhập</button>
+        <button class="btn-soft" id="authTabRegister" onclick="switchAuthTab('register')">Đăng ký mới</button>
+      </div>
+
+      <div id="loginFormBox">
+        <div class="form-group">
+          <label class="form-label">Tên tài khoản</label>
+          <input type="text" id="loginUsername" placeholder="Nhập tên tài khoản" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mật khẩu</label>
+          <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" />
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="loginMember()">Đăng nhập</button>
+
+        <div style="margin-top:14px;">
+          <div class="form-label">⚡ Tài khoản đã lưu trên máy:</div>
+          <div id="savedAccountsList" class="orders-list" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <div id="registerFormBox" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">Tên tài khoản</label>
+          <input type="text" id="regUsername" placeholder="Ví dụ: locket_user01" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mật khẩu</label>
+          <input type="password" id="regPassword" placeholder="Tạo mật khẩu" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số điện thoại / Zalo (xác minh tài khoản &amp; hỗ trợ đơn)</label>
+          <input type="text" id="regPhone" placeholder="Nhập số điện thoại hoặc Zalo" />
+        </div>
+        <button class="btn-green" style="width:100%;" onclick="registerMember()">Tạo tài khoản</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🛡️ Đăng Nhập Quản Trị Viên</h3>
+        <button class="btn-soft" onclick="closeModal('adminLoginModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Số điện thoại Admin</label>
+        <input type="text" id="adminPhoneInput" placeholder="Nhập số điện thoại Admin" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mật khẩu</label>
+        <input type="password" id="adminPassInput" placeholder="Nhập mật khẩu Admin" />
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="loginAdmin()">Đăng nhập Admin</button>
+    </div>
+  </div>
+
+  <!-- Trial Modal -->
+  <div class="modal-backdrop" id="trialModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>⚡ Dùng Thử 1 Ngày (0đ)</h3>
+        <button class="btn-soft" onclick="closeModal('trialModal')">✕</button>
+      </div>
+      <p class="muted" style="margin-bottom:10px;">Nhập Tên hoặc ID Locket để nhận Link DNS dùng thử 24h.</p>
+      <div class="form-group">
+        <label class="form-label">Tên / ID Locket cần dùng thử *</label>
+        <input type="text" id="trialLocketInput" placeholder="Ví dụ: @ten_locket hoặc ID Locket" />
+      </div>
+      <button class="btn-green" style="width:100%;" onclick="submitTrialOrder()">⚡ Xác Nhận Dùng Thử</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>💳 Thanh Toán Locket Store</h3>
+        <button class="btn-soft" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">Gói đã chọn: <span id="checkoutPlanLabel" style="color:#0b57d0;">Vĩnh Viễn</span></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Số lượng tài khoản:</label>
+        <div class="stepper">
+          <button class="btn-soft" onclick="changeAccountQty(-1)">−</button>
+          <span id="checkoutAccountQty">1</span>
+          <button class="btn-soft" onclick="changeAccountQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="caption-box" style="margin:10px 0;">
+        <label class="row-flex" style="cursor:pointer;">
+          <input type="checkbox" id="checkoutAddonCaption" style="width:auto;" onchange="updateCheckoutTotal()" />
+          <span style="font-weight:700;">💬 Mua kèm gói Caption</span>
+          <span class="badge-status">+5.000đ</span>
+        </label>
+        <div class="muted" style="margin-top:4px;">Ưu đãi 5.000đ/gói (tối đa 20 gói)</div>
+
+        <div id="checkoutCaptionControls" style="display:none; margin-top:10px;">
+          <div class="form-group">
+            <label class="form-label">Số lượng gói Caption (1–20):</label>
+            <div class="stepper">
+              <button class="btn-soft" onclick="changeAddonCaptionQty(-1)">−</button>
+              <span id="checkoutCaptionQty">1</span>
+              <button class="btn-soft" onclick="changeAddonCaptionQty(1)">+</button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <div class="row-flex" style="justify-content:space-between;">
+              <label class="form-label" style="margin:0;">✍️ Ghi chú Caption (1 ghi chú là 1 dòng):</label>
+              <span class="muted" id="checkoutCaptionCounter">0 / 1 dòng</span>
+            </div>
+            <textarea id="checkoutCaptionNotes" rows="2" placeholder="Nhập nội dung Caption..." oninput="updateCheckoutCaptionCounter()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">🎟️ Mã giảm giá 10% (Tự động trừ tiền khi nhập đúng)</label>
+        <input type="text" id="checkoutCouponInput" placeholder="Nhập mã giảm giá 10% nếu có" oninput="updateCheckoutTotal()" />
+      </div>
+
+      <div class="summary-line">
+        <span>Tạm tính:</span>
+        <span id="checkoutSubtotal">59.000đ</span>
+      </div>
+      <div class="summary-line">
+        <span>Giảm giá 10%:</span>
+        <span id="checkoutDiscount">-0đ</span>
+      </div>
+      <div class="summary-line summary-total">
+        <span>Tổng tiền chuyển khoản:</span>
+        <span id="checkoutFinalTotal">59.000đ</span>
+      </div>
+
+      <div class="bank-box">
+        <div style="font-weight:800; margin-bottom:4px;">🏦 MB Bank</div>
+        <div>Chủ TK: <strong>NGUYEN THI DONG THI</strong></div>
+        <div>STK: <strong id="bankStkText">1027032007</strong></div>
+        <div class="row-flex" style="margin-top:8px;">
+          <button class="btn-soft" onclick="copyText('1027032007', 'Đã sao chép STK MB Bank!')">📋 Copy STK</button>
+          <button class="btn-soft" onclick="copyTransferContent()">📋 Copy ND</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">✍️ Nội dung chuyển khoản (Nhập Tên / ID Locket) *</label>
+        <input type="text" id="transferContentInput" placeholder="Ví dụ: ten_locket_cua_ban" />
+      </div>
+
+      <div class="warn-text">
+        ⚠️ Khi chuyển khoản vui lòng ghi đúng tên tài khoản Locket vào nội dung chuyển khoản; không ghi nội dung chuyển khoản sẽ không được hoàn tiền dưới mọi hình thức.
+      </div>
+
+      <button class="btn-green" style="width:100%;" onclick="submitPaidOrder()">✅ Tôi Đã Chuyển Khoản — Gửi Đơn</button>
+    </div>
+  </div>
+
+  <!-- Notice Modal -->
+  <div class="modal-backdrop" id="noticeModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="noticeTitle">Thông báo</h3>
+        <button class="btn-soft" onclick="closeModal('noticeModal')">✕</button>
+      </div>
+      <p id="noticeMessage" style="font-size:14px; margin-bottom:14px;"></p>
+      <button class="btn-primary" style="width:100%;" onclick="closeModal('noticeModal')">Đã hiểu</button>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_DB_URL = "https://dongthi7-default-rtdb.firebaseio.com";
+    const ADMIN_PHONE = "0877022700";
+    const ADMIN_PASS = "dongthi2703";
+
+    const state = {
+      currentUser: null,
+      isAdmin: false,
+      adminTab: "pending",
+      members: {},
+      orders: [],
+      coupons: [],
+      checkout: {
+        planName: "Vĩnh Viễn",
+        basePrice: 59000,
+        accountQty: 1,
+        addonCaption: false,
+        captionQty: 1,
+        finalTotal: 59000
+      },
+      standaloneCaptionQty: 1
+    };
+
+    function formatVND(amount) {
+      return Math.max(0, Math.round(amount)).toLocaleString("vi-VN") + "đ";
+    }
+
+    function showNotice(message, title = "Thông báo") {
+      document.getElementById("noticeTitle").textContent = title;
+      document.getElementById("noticeMessage").textContent = message;
+      openModal("noticeModal");
+    }
+
+    function openModal(id, mode = null) {
+      if (id === "authModal" && mode) {
+        switchAuthTab(mode);
+        renderSavedAccounts();
+      }
+      if (id === "loyaltyModal") {
+        updateLoyaltyUI();
+      }
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showNotice(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showNotice(successMsg);
+    }
+
+    function copyTransferContent() {
+      const val = document.getElementById("transferContentInput").value.trim();
+      if (!val) {
+        showNotice("Vui lòng nhập Tên / ID Locket vào ô Nội dung chuyển khoản trước khi copy.");
+        return;
+      }
+      copyText(val, "Đã sao chép nội dung chuyển khoản: " + val);
+    }
+
+    function saveLocalSession() {
+      localStorage.setItem("locket_store_session", JSON.stringify({
+        currentUser: state.currentUser,
+        isAdmin: state.isAdmin
+      }));
+      localStorage.setItem("locket_store_cache", JSON.stringify({
+        members: state.members,
+        orders: state.orders,
+        coupons: state.coupons
+      }));
+    }
+
+    function loadLocalSession() {
+      try {
+        const cache = JSON.parse(localStorage.getItem("locket_store_cache") || "null");
+        if (cache) {
+          state.members = cache.members || {};
+          state.orders = Array.isArray(cache.orders) ? cache.orders : [];
+          state.coupons = Array.isArray(cache.coupons) ? cache.coupons : [];
+        }
+        const sess = JSON.parse(localStorage.getItem("locket_store_session") || "null");
+        if (sess) {
+          state.currentUser = sess.currentUser || null;
+          state.isAdmin = Boolean(sess.isAdmin);
+        }
+      } catch (e) {
+        console.warn("Local cache read error:", e);
+      }
+      if (!state.coupons.length) {
+        state.coupons = createRandomCoupons(50);
+      }
+    }
+
+    async function firebaseRequest(path, method = "GET", data = null) {
+      const url = `${FIREBASE_DB_URL}/${path}.json`;
+      const opts = { method };
+      if (data !== null) {
+        opts.headers = { "Content-Type": "application/json" };
+        opts.body = JSON.stringify(data);
+      }
+      const res = await fetch(url, opts);
+      if (!res.ok) throw new Error("Firebase status " + res.status);
+      return await res.json();
+    }
+
+    async function syncFromFirebase(showToast = false) {
+      try {
+        const [ordersData, membersData, couponsData] = await Promise.all([
+          firebaseRequest("locket_store/orders"),
+          firebaseRequest("locket_store/members"),
+          firebaseRequest("locket_store/coupons")
+        ]);
+
+        if (ordersData && typeof ordersData === "object") {
+          state.orders = Object.entries(ordersData).map(([key, item]) => ({
+            id: item.id || key,
+            fbKey: key,
+            ...item
+          }));
+        }
+        if (membersData && typeof membersData === "object") {
+          state.members = { ...state.members, ...membersData };
+        }
+        if (Array.isArray(couponsData) && couponsData.length) {
+          state.coupons = couponsData;
+        } else if (couponsData && typeof couponsData === "object") {
+          state.coupons = Object.values(couponsData);
+        }
+
+        document.getElementById("firebaseSyncBadge").textContent = "Firebase Realtime Online • Đồng bộ";
+        saveLocalSession();
+        renderAll();
+        if (showToast) showNotice("Đã đồng bộ dữ liệu mới nhất với Firebase Realtime.");
+      } catch (err) {
+        document.getElementById("firebaseSyncBadge").textContent = "Firebase Offline (Đang dùng bộ nhớ tạm)";
+        renderAll();
+        if (showToast) showNotice("Chưa kết nối được Firebase trực tiếp, đang hiển thị dữ liệu cục bộ.");
+      }
+    }
+
+    async function pushOrderToFirebase(order) {
+      saveLocalSession();
+      try {
+        await firebaseRequest(`locket_store/orders/${order.id}`, "PUT", order);
+      } catch (e) {
+        console.warn("Push order error:", e);
+      }
+    }
+
+    async function pushMemberToFirebase(username, memberObj) {
+      saveLocalSession();
+      try {
+        await firebaseRequest(`locket_store/members/${encodeURIComponent(username)}`, "PUT", memberObj);
+      } catch (e) {
+        console.warn("Push member error:", e);
+      }
+    }
+
+    async function pushCouponsToFirebase() {
+      saveLocalSession();
+      try {
+        await firebaseRequest("locket_store/coupons", "PUT", state.coupons);
+      } catch (e) {
+        console.warn("Push coupons error:", e);
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("loginFormBox").style.display = isLogin ? "block" : "none";
+      document.getElementById("registerFormBox").style.display = isLogin ? "none" : "block";
+      document.getElementById("authTabLogin").className = isLogin ? "btn-primary" : "btn-soft";
+      document.getElementById("authTabRegister").className = !isLogin ? "btn-primary" : "btn-soft";
+    }
+
+    function renderSavedAccounts() {
+      const container = document.getElementById("savedAccountsList");
+      const list = Object.values(state.members);
+      if (!list.length) {
+        container.innerHTML = '<div class="muted">Chưa có tài khoản nào được lưu trên máy.</div>';
+        return;
+      }
+      container.innerHTML = list.map(m => `
+        <div class="order-item row-flex" style="justify-content:space-between;">
+          <div>
+            <strong>${escapeHtml(m.username)}</strong>
+            <div class="muted">SĐT/Zalo: ${escapeHtml(m.phone || "")} • Đã duyệt: ${m.approvedOrders || 0}/10 đơn</div>
+          </div>
+          <button class="btn-soft" onclick="quickFillAccount('${escapeAttr(m.username)}', '${escapeAttr(m.password)}')">Chọn</button>
+        </div>
+      `).join("");
+    }
+
+    function quickFillAccount(u, p) {
+      document.getElementById("loginUsername").value = u;
+      document.getElementById("loginPassword").value = p;
+    }
+
+    async function registerMember() {
+      const username = document.getElementById("regUsername").value.trim();
+      const password = document.getElementById("regPassword").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+
+      if (!username || !password || !phone) {
+        showNotice("Vui lòng nhập đầy đủ Tên tài khoản, Mật khẩu và Số điện thoại / Zalo.");
+        return;
+      }
+
+      const exists = Object.values(state.members).some(
+        m => m.username.toLowerCase() === username.toLowerCase()
+      );
+      if (exists) {
+        showNotice("Tên tài khoản này đã tồn tại. Vui lòng chọn tên khác.");
+        return;
+      }
+
+      const newMember = {
+        username,
+        password,
+        phone,
+        approvedOrders: 0,
+        createdAt: new Date().toLocaleString("vi-VN")
+      };
+
+      state.members[username] = newMember;
+      state.currentUser = username;
+      await pushMemberToFirebase(username, newMember);
+      closeModal("authModal");
+      renderAll();
+      showNotice(`Đăng ký thành công và đã đăng nhập tài khoản "${username}".`);
+    }
+
+    function loginMember() {
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      const found = Object.values(state.members).find(
+        m => m.username.toLowerCase() === username.toLowerCase() && m.password === password
+      );
+
+      if (!found) {
+        showNotice("Sai tên tài khoản hoặc mật khẩu. Nếu chưa có, hãy chuyển sang tab Đăng ký mới.");
+        return;
+      }
+
+      state.currentUser = found.username;
+      saveLocalSession();
+      closeModal("authModal");
+      renderAll();
+      showNotice(`Chào mừng ${found.username} đã đăng nhập!`);
+    }
+
+    function logoutMember() {
+      state.currentUser = null;
+      saveLocalSession();
+      renderAll();
+    }
+
+    function loginAdmin() {
+      const phone = document.getElementById("adminPhoneInput").value.trim();
+      const pass = document.getElementById("adminPassInput").value.trim();
+      if (phone === ADMIN_PHONE && pass === ADMIN_PASS) {
+        state.isAdmin = true;
+        saveLocalSession();
+        closeModal("adminLoginModal");
+        toggleAdminPanel(true);
+        renderAll();
+        showNotice("Đã đăng nhập quyền Quản Trị Viên.");
+      } else {
+        showNotice("Thông tin đăng nhập Admin không chính xác.");
+      }
+    }
+
+    function logoutAdmin() {
+      state.isAdmin = false;
+      toggleAdminPanel(false);
+      saveLocalSession();
+      renderAll();
+    }
+
+    function toggleAdminPanel(show) {
+      const panel = document.getElementById("adminPanel");
+      if (show && !state.isAdmin) {
+        openModal("adminLoginModal");
+        return;
+      }
+      panel.classList.toggle("active", Boolean(show));
+      if (show) renderAdminViews();
+    }
+
+    function handleTrialClick() {
+      if (!state.currentUser) {
+        document.getElementById("authNotice").textContent = "⚡ Vui lòng đăng ký và đăng nhập tài khoản để trải nghiệm dùng thử 1 ngày.";
+        openModal("authModal", "login");
+        return;
+      }
+      document.getElementById("trialLocketInput").value = "";
+      openModal("trialModal");
+    }
+
+    async function submitTrialOrder() {
+      if (!state.currentUser) {
+        closeModal("trialModal");
+        openModal("authModal", "login");
+        return;
+      }
+      const locketId = document.getElementById("trialLocketInput").value.trim();
+      if (!locketId) {
+        showNotice("Vui lòng nhập Tên hoặc ID Locket cần dùng thử.");
+        return;
+      }
+
+      const order = {
+        id: "ORD_" + Date.now(),
+        owner: state.currentUser,
+        type: "trial",
+        packageName: "Dùng thử 1 ngày (24h)",
+        locketTarget: locketId,
+        amount: 0,
+        status: "pending",
+        dnsLink: "",
+        createdAt: new Date().toLocaleString("vi-VN")
+      };
+
+      state.orders.unshift(order);
+      await pushOrderToFirebase(order);
+      closeModal("trialModal");
+      renderAll();
+      showNotice("Đã gửi yêu cầu dùng thử 1 ngày (0đ). Vui lòng chờ Admin duyệt và gửi Link DNS.");
+    }
+
+    function changeStandaloneCaption(delta) {
+      const next = Math.min(20, Math.max(1, state.standaloneCaptionQty + delta));
+      state.standaloneCaptionQty = next;
+      document.getElementById("standaloneCaptionQty").textContent = String(next);
+    }
+
+    function updateStandaloneCaptionCounter() {
+      const lines = getNonEmptyLines(document.getElementById("standaloneCaptionNotes").value);
+      document.getElementById("standaloneCaptionCounter").textContent = `${lines.length} / 20`;
+    }
+
+    function buyStandaloneCaption() {
+      const qty = state.standaloneCaptionQty;
+      const notes = document.getElementById("standaloneCaptionNotes").value.trim();
+      state.checkout = {
+        planName: `Gói Caption (${qty} gói)`,
+        basePrice: 7000,
+        accountQty: qty,
+        addonCaption: false,
+        captionQty: 0,
+        captionNotes: notes,
+        finalTotal: qty * 7000
+      };
+      setupCheckoutModal();
+      openModal("checkoutModal");
+    }
+
+    function openCheckout(planName, price) {
+      state.checkout = {
+        planName,
+        basePrice: price,
+        accountQty: 1,
+        addonCaption: false,
+        captionQty: 1,
+        captionNotes: "",
+        finalTotal: price
+      };
+      setupCheckoutModal();
+      openModal("checkoutModal");
+    }
+
+    function setupCheckoutModal() {
+      const c = state.checkout;
+      document.getElementById("checkoutPlanLabel").textContent = c.planName;
+      document.getElementById("checkoutAccountQty").textContent = String(c.accountQty);
+      document.getElementById("checkoutAddonCaption").checked = Boolean(c.addonCaption);
+      document.getElementById("checkoutCaptionControls").style.display = c.addonCaption ? "block" : "none";
+      document.getElementById("checkoutCaptionQty").textContent = String(c.captionQty || 1);
+      document.getElementById("checkoutCaptionNotes").value = c.captionNotes || "";
+      document.getElementById("checkoutCouponInput").value = "";
+      document.getElementById("transferContentInput").value = "";
+      updateCheckoutCaptionCounter();
+      updateCheckoutTotal();
+    }
+
+    function changeAccountQty(delta) {
+      const next = Math.max(1, state.checkout.accountQty + delta);
+      state.checkout.accountQty = next;
+      document.getElementById("checkoutAccountQty").textContent = String(next);
+      updateCheckoutTotal();
+    }
+
+    function changeAddonCaptionQty(delta) {
+      const next = Math.min(20, Math.max(1, state.checkout.captionQty + delta));
+      state.checkout.captionQty = next;
+      document.getElementById("checkoutCaptionQty").textContent = String(next);
+      updateCheckoutCaptionCounter();
+      updateCheckoutTotal();
+    }
+
+    function updateCheckoutCaptionCounter() {
+      const maxLines = state.checkout.captionQty || 1;
+      const lines = getNonEmptyLines(document.getElementById("checkoutCaptionNotes").value);
+      document.getElementById("checkoutCaptionCounter").textContent = `${lines.length} / ${maxLines} dòng`;
+    }
+
+    function getNonEmptyLines(text) {
+      return (text || "")
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function updateCheckoutTotal() {
+      const c = state.checkout;
+      const addonChecked = document.getElementById("checkoutAddonCaption").checked;
+      c.addonCaption = addonChecked;
+      document.getElementById("checkoutCaptionControls").style.display = addonChecked ? "block" : "none";
+
+      const captionCost = addonChecked ? (c.captionQty * 5000) : 0;
+      const subtotal = (c.basePrice * c.accountQty) + captionCost;
+
+      const couponCode = document.getElementById("checkoutCouponInput").value.trim().toUpperCase();
+      const validCoupon = couponCode && state.coupons.includes(couponCode);
+      const discount = validCoupon ? Math.round(subtotal * 0.1) : 0;
+      const total = subtotal - discount;
+
+      c.finalTotal = total;
+      document.getElementById("checkoutSubtotal").textContent = formatVND(subtotal);
+      document.getElementById("checkoutDiscount").textContent = "-" + formatVND(discount);
+      document.getElementById("checkoutFinalTotal").textContent = formatVND(total);
+    }
+
+    async function submitPaidOrder() {
+      const transferContent = document.getElementById("transferContentInput").value.trim();
+      if (!transferContent) {
+        showNotice("Vui lòng nhập Tên / ID Locket vào ô Nội dung chuyển khoản trước khi gửi đơn.");
+        return;
+      }
+
+      updateCheckoutTotal();
+      const c = state.checkout;
+      const couponCode = document.getElementById("checkoutCouponInput").value.trim().toUpperCase();
+      const usedCoupon = couponCode && state.coupons.includes(couponCode) ? couponCode : "";
+
+      if (usedCoupon) {
+        state.coupons = state.coupons.filter(code => code !== usedCoupon);
+        await pushCouponsToFirebase();
+      }
+
+      const captionNotes = c.addonCaption
+        ? document.getElementById("checkoutCaptionNotes").value.trim()
+        : "";
+
+      const order = {
+        id: "ORD_" + Date.now(),
+        owner: state.currentUser || "Khách vãng lai",
+        type: "paid",
+        packageName: c.planName,
+        accountQty: c.accountQty,
+        addonCaption: c.addonCaption,
+        captionQty: c.addonCaption ? c.captionQty : 0,
+        captionNotes,
+        couponUsed: usedCoupon,
+        locketTarget: transferContent,
+        amount: c.finalTotal,
+        status: "pending",
+        dnsLink: "",
+        createdAt: new Date().toLocaleString("vi-VN")
+      };
+
+      state.orders.unshift(order);
+      await pushOrderToFirebase(order);
+      closeModal("checkoutModal");
+      renderAll();
+      showNotice("Đã ghi nhận đơn chuyển khoản! Vui lòng chờ Admin xác nhận và gửi Link DNS.");
+    }
+
+    function createRandomCoupons(count) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const set = new Set();
+      while (set.size < count) {
+        let code = "LK10-";
+        for (let i = 0; i < 6; i++) {
+          code += chars[Math.floor(Math.random() * chars.length)];
+        }
+        set.add(code);
+      }
+      return Array.from(set);
+    }
+
+    async function generate50Coupons() {
+      state.coupons = createRandomCoupons(50);
+      await pushCouponsToFirebase();
+      renderAdminViews();
+      showNotice("Đã tạo mới 50 mã giảm giá 10% ngẫu nhiên.");
+    }
+
+    async function approveOrder(orderId) {
+      const inputEl = document.getElementById("dns_input_" + orderId);
+      const dnsLink = inputEl ? inputEl.value.trim() : "";
+      if (!dnsLink) {
+        showNotice("Vui lòng dán Link DNS trước khi bấm Duyệt & Gửi DNS.");
+        return;
+      }
+
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      order.status = "approved";
+      order.dnsLink = dnsLink;
+      order.approvedAt = new Date().toLocaleString("vi-VN");
+
+      if (order.owner && state.members[order.owner]) {
+        const m = state.members[order.owner];
+        m.approvedOrders = (m.approvedOrders || 0) + 1;
+        await pushMemberToFirebase(order.owner, m);
+      }
+
+      await pushOrderToFirebase(order);
+      renderAll();
+      showNotice("Đã duyệt đơn và gửi Link DNS thành công.");
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      document.getElementById("adminPendingView").style.display = tab === "pending" ? "block" : "none";
+      document.getElementById("adminApprovedView").style.display = tab === "approved" ? "block" : "none";
+      document.getElementById("adminCouponsView").style.display = tab === "coupons" ? "block" : "none";
+      document.getElementById("adminMembersView").style.display = tab === "members" ? "block" : "none";
+      renderAdminViews();
+    }
+
+    function getMemberOrderCount() {
+      if (!state.currentUser || !state.members[state.currentUser]) return 0;
+      return state.members[state.currentUser].approvedOrders || 0;
+    }
+
+    function updateLoyaltyUI() {
+      const count = getMemberOrderCount();
+      document.getElementById("memberBadge").textContent = `${state.currentUser || "Thành viên"} • ${count}/10 đơn`;
+      document.getElementById("orderProgressBadge").textContent = `${count}/10 đơn`;
+      document.getElementById("loyaltyProgressText").textContent = `Tiến độ của bạn: ${count} / 10 đơn đã duyệt`;
+    }
+
+    function renderUserOrders() {
+      const listEl = document.getElementById("userOrdersList");
+      const visibleOrders = state.currentUser
+        ? state.orders.filter(o => o.owner === state.currentUser)
+        : state.orders.slice(0, 5);
+
+      if (!visibleOrders.length) {
+        listEl.innerHTML = '<div class="muted">Chưa có đơn hàng nào được hiển thị.</div>';
+        return;
+      }
+
+      listEl.innerHTML = visibleOrders.map(o => {
+        const rowClass = o.type === "trial" ? "trial-row" : "paid-row";
+        const statusText = o.status === "approved" ? "✅ Đã duyệt" : "⏳ Chờ duyệt";
+        const dnsHtml = o.status === "approved" && o.dnsLink
+          ? `<div style="margin-top:6px;"><strong>Link DNS:</strong> <span>${escapeHtml(o.dnsLink)}</span> <button class="btn-soft" style="padding:3px 8px; font-size:12px;" onclick="copyText('${escapeAttr(o.dnsLink)}', 'Đã sao chép Link DNS!')">Copy DNS</button></div>`
+          : `<div class="muted" style="margin-top:4px;">Link DNS sẽ hiển thị ngay tại đây sau khi Admin duyệt đơn.</div>`;
+
+        return `
+          <div class="order-item ${rowClass}">
+            <div class="row-flex" style="justify-content:space-between;">
+              <strong>${escapeHtml(o.packageName)} — ${formatVND(o.amount)}</strong>
+              <span>${statusText}</span>
+            </div>
+            <div class="muted">Tên / ID Locket: ${escapeHtml(o.locketTarget || "")} • ${escapeHtml(o.createdAt || "")}</div>
+            ${dnsHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminViews() {
+      const pending = state.orders.filter(o => o.status !== "approved");
+      const approved = state.orders.filter(o => o.status === "approved");
+
+      document.getElementById("pendingCount").textContent = String(pending.length);
+      document.getElementById("approvedCount").textContent = String(approved.length);
+      document.getElementById("couponCountText").textContent = String(state.coupons.length);
+
+      const pendingEl = document.getElementById("adminPendingList");
+      if (!pending.length) {
+        pendingEl.innerHTML = '<div class="muted">Không có đơn nào đang chờ duyệt.</div>';
+      } else {
+        pendingEl.innerHTML = pending.map(o => {
+          const rowClass = o.type === "trial" ? "trial-row" : "paid-row";
+          const extra = o.addonCaption ? ` • Kèm ${o.captionQty} Caption (${escapeHtml(o.captionNotes || "")})` : "";
+          return `
+            <div class="order-item ${rowClass}">
+              <div><strong>${escapeHtml(o.packageName)}</strong> (${formatVND(o.amount)}) • Tài khoản: <strong>${escapeHtml(o.owner || "")}</strong></div>
+              <div class="muted">Tên / ID Locket: <strong>${escapeHtml(o.locketTarget || "")}</strong>${extra}</div>
+              <div class="row-flex" style="margin-top:8px;">
+                <input type="text" id="dns_input_${escapeAttr(o.id)}" placeholder="Dán Link DNS cho khách..." style="flex:1; min-width:180px;" />
+                <button class="btn-green" onclick="approveOrder('${escapeAttr(o.id)}')">Duyệt &amp; Gửi DNS</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const approvedEl = document.getElementById("adminApprovedList");
+      if (!approved.length) {
+        approvedEl.innerHTML = '<div class="muted">Chưa có đơn nào đã duyệt.</div>';
+      } else {
+        approvedEl.innerHTML = approved.map(o => `
+          <div class="order-item">
+            <div><strong>${escapeHtml(o.packageName)}</strong> (${formatVND(o.amount)}) • Locket: <strong>${escapeHtml(o.locketTarget || "")}</strong></div>
+            <div class="muted">DNS: ${escapeHtml(o.dnsLink || "")} • Duyệt lúc: ${escapeHtml(o.approvedAt || o.createdAt || "")}</div>
+          </div>
+        `).join("");
+      }
+
+      const couponsEl = document.getElementById("adminCouponsList");
+      if (!state.coupons.length) {
+        couponsEl.innerHTML = '<div class="muted">Hết mã giảm giá. Bấm Tạo mới 50 mã ngẫu nhiên.</div>';
+      } else {
+        couponsEl.innerHTML = `<div class="row-flex">${state.coupons.map(code => `<span class="badge-status">${escapeHtml(code)}</span>`).join("")}</div>`;
+      }
+
+      const membersEl = document.getElementById("adminMembersList");
+      const memberArr = Object.values(state.members);
+      if (!memberArr.length) {
+        membersEl.innerHTML = '<div class="muted">Chưa có thành viên đăng ký.</div>';
+      } else {
+        membersEl.innerHTML = memberArr.map(m => `
+          <div class="order-item">
+            <strong>${escapeHtml(m.username)}</strong> • SĐT/Zalo: ${escapeHtml(m.phone || "")} • Đơn đã duyệt: ${m.approvedOrders || 0}/10
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderAll() {
+      const loggedIn = Boolean(state.currentUser);
+      document.getElementById("guestNav").style.display = loggedIn ? "none" : "flex";
+      document.getElementById("memberNav").style.display = loggedIn ? "flex" : "none";
+      document.getElementById("adminNav").style.display = state.isAdmin ? "flex" : "none";
+
+      updateLoyaltyUI();
+      renderUserOrders();
+      if (state.isAdmin) renderAdminViews();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+    }
+
+    loadLocalSession();
+    renderAll();
+    syncFromFirebase(false);
+  </script>
+</body>
+</html>
