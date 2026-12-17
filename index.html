@@ -1697,6 +1697,337 @@ Lưu ý: Nếu chưa lên Gold, hãy xóa app Locket và tải lại từ App St
         setInterval(() => {
             if (!document.hidden) syncFromCloud(false);
         }, 3000);
+        // ================= LOCKET STORE: THÔNG BÁO TELEGRAM & ĐẾM NGƯỢC THỜI HẠN =================
+(() => {
+  const TELE_BOT_TOKEN = "8912203958:AAFNAN4WQ9TpGGEHaDki3HrQtApoIUVs7Po";
+  const TELE_CHAT_ID = "8869759964";
+  const notifiedKeys = new Set();
+
+  function escapeTeleMd(val) {
+    return String(val ?? "").replace(/([_*`\[])/g, "\\$1");
+  }
+
+  function parseTs(v) {
+    if (!v) return null;
+    if (typeof v === "number" && Number.isFinite(v)) return v;
+    const p = Date.parse(v);
+    return Number.isNaN(p) ? null : p;
+  }
+
+  function detectDurationMode(order = {}, extraLabel = "") {
+    const raw = `${extraLabel} ${order.packageName || order.pkgName || order.plan || order.item || order.pkg || order.duration || order.period || ""}`
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    if (
+      order.isLifetime === true ||
+      order.lifetime === true ||
+      order.durationDays === "lifetime" ||
+      order.durationDays === Infinity ||
+      /\b(vinh vien|vo thoi han|lifetime|forever|vv)\b/.test(raw)
+    ) {
+      return { type: "lifetime", days: null, ms: Infinity };
+    }
+
+    if (typeof order.durationDays === "number" && order.durationDays > 0) {
+      return { type: "days", days: order.durationDays, ms: order.durationDays * 86400000 };
+    }
+
+    if (/\b(1\s*nam|365\s*ngay|1\s*year|1y)\b/.test(raw)) {
+      return { type: "days", days: 365, ms: 365 * 86400000 };
+    }
+
+    if (/\b(1\s*ngay|24\s*h|1\s*day|1d)\b/.test(raw)) {
+      return { type: "days", days: 1, ms: 1 * 86400000 };
+    }
+
+    const yearMatch = raw.match(/(\d+)\s*(nam|year|y)\b/);
+    if (yearMatch) {
+      const d = Number(yearMatch[1]) * 365;
+      return { type: "days", days: d, ms: d * 86400000 };
+    }
+
+    const dayMatch = raw.match(/(\d+)\s*(ngay|day|d)\b/);
+    if (dayMatch) {
+      const d = Number(dayMatch[1]);
+      return { type: "days", days: d, ms: d * 86400000 };
+    }
+
+    return { type: "unknown", days: null, ms: null };
+  }
+
+  function getStartTs(order = {}) {
+    const list = [
+      order.activatedAt,
+      order.dnsAt,
+      order.dnsIssuedAt,
+      order.approvedAt,
+      order.createdAt,
+      order.updatedAt
+    ];
+    for (const item of list) {
+      const ts = parseTs(item);
+      if (ts) return ts;
+    }
+    return null;
+  }
+
+  function getExpiresAt(order = {}, startTs = getStartTs(order), mode = detectDurationMode(order)) {
+    if (mode.type === "lifetime") return Infinity;
+    const exp = parseTs(order.expiresAt || order.expiredAt);
+    if (exp) return exp;
+    if (startTs && typeof mode.ms === "number" && Number.isFinite(mode.ms)) {
+      return startTs + mode.ms;
+    }
+    return null;
+  }
+
+  function fmtDate(ts) {
+    if (!ts || !Number.isFinite(ts)) return "";
+    return new Date(ts).toLocaleString("vi-VN", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function normalizeOrderTiming(order, forceNow = false) {
+    if (!order || typeof order !== "object") return order;
+    const now = Date.now();
+    const hasDns = Boolean(order.dnsLink || order.dns || order.dnsUrl);
+    const hasAct = Boolean(order.activatedAt || order.dnsAt || order.dnsIssuedAt || order.approvedAt);
+
+    if (!order.createdAt) {
+      order.createdAt = now;
+    }
+
+    if (forceNow) {
+      if (hasDns && !order.dnsAt) order.dnsAt = now;
+      if (!order.activatedAt) order.activatedAt = now;
+    } else if (hasDns && !order.dnsAt) {
+      order.dnsAt = order.activatedAt || order.createdAt || now;
+    }
+
+    const mode = detectDurationMode(order);
+    const startTs = getStartTs(order) || order.createdAt;
+    if (mode.type === "lifetime") {
+      order.expiresAt = "lifetime";
+    } else if (typeof mode.ms === "number" && Number.isFinite(mode.ms)) {
+      if (forceNow || !parseTs(order.expiresAt)) {
+        order.expiresAt = startTs + mode.ms;
+      }
+    }
+    return order;
+  }
+
+  function getCountdownInfo(order = {}, now = Date.now()) {
+    const mode = detectDurationMode(order);
+    const startTs = getStartTs(order);
+    const expiresAt = getExpiresAt(order, startTs, mode);
+    const basisLabel = (order.dnsAt || order.dnsLink || order.dns)
+      ? "từ lúc cấp DNS"
+      : order.activatedAt
+        ? "từ ngày kích"
+        : "từ sau lúc tạo đơn";
+
+    if (mode.type === "lifetime") {
+      return {
+        countdown: "Vĩnh viễn (Vô thời hạn)",
+        meta: startTs ? `Bắt đầu: ${fmtDate(startTs)} • Vô thời hạn` : "Vô thời hạn",
+        summary: `Vĩnh viễn (Vô thời hạn)${startTs ? ` • ${fmtDate(startTs)}` : ""}`
+      };
+    }
+
+    if (!expiresAt || mode.type === "unknown") {
+      return {
+        countdown: "Chờ kích / tính thời hạn",
+        meta: startTs ? `Mốc: ${fmtDate(startTs)}` : "Chờ cập nhật mốc",
+        summary: "Chờ kích / tính thời hạn"
+      };
+    }
+
+    const diff = expiresAt - now;
+    if (diff <= 0) {
+      return {
+        countdown: "Đã hết hạn",
+        meta: `Hết hạn: ${fmtDate(expiresAt)} (${basisLabel})`,
+        summary: `Đã hết hạn (${basisLabel})`
+      };
+    }
+
+    const secTotal = Math.floor(diff / 1000);
+    const days = Math.floor(secTotal / 86400);
+    const hours = Math.floor((secTotal % 86400) / 3600);
+    const mins = Math.floor((secTotal % 3600) / 60);
+    const secs = secTotal % 60;
+
+    const hh = String(hours).padStart(2, "0");
+    const mm = String(mins).padStart(2, "0");
+    const ss = String(secs).padStart(2, "0");
+
+    const countdown = days > 0
+      ? `Còn ${days} ngày ${hh}:${mm}:${ss}`
+      : `Còn 0 ngày • ${hh}h ${mm}m ${ss}s`;
+
+    const meta = `Bắt đầu: ${fmtDate(startTs)} (${basisLabel}) → Hết hạn: ${fmtDate(expiresAt)}`;
+    return {
+      countdown,
+      meta,
+      summary: `${countdown} (${basisLabel})`
+    };
+  }
+
+  async function sendTelegramOrder(order, label = "ĐƠN HÀNG MỚI", dedup = true) {
+    if (!TELE_BOT_TOKEN || !TELE_CHAT_ID || !order) return;
+    const orderId = order.id || order.orderCode || order.code || order.key || "N/A";
+    const key = `${label}:${orderId}:${order.status || ""}:${order.dnsLink || order.dns || ""}`;
+    if (dedup && notifiedKeys.has(key)) return;
+    notifiedKeys.add(key);
+
+    normalizeOrderTiming(order, false);
+    const info = getCountdownInfo(order);
+    const pkg = order.packageName || order.pkgName || order.plan || order.item || order.pkg || "N/A";
+    const price = order.price || order.amount || order.total || "N/A";
+    const acc = order.account || order.email || order.customer || order.username || order.phone || "N/A";
+    const status = order.status || order.paymentStatus || "Chờ xác nhận";
+
+    const lines = [
+      `🔔 *${escapeTeleMd(label)} — LOCKET STORE*`,
+      `• Mã đơn: \`${escapeTeleMd(orderId)}\``,
+      `• Gói: ${escapeTeleMd(pkg)}`,
+      `• Giá: ${escapeTeleMd(price)}`,
+      `• Khách/TK: ${escapeTeleMd(acc)}`,
+      `• Thời hạn: ${escapeTeleMd(info.summary)}`,
+      `• Trạng thái: ${escapeTeleMd(status)}`
+    ];
+    if (order.dnsLink || order.dns) {
+      lines.push(`• DNS: ${escapeTeleMd(order.dnsLink || order.dns)}`);
+    }
+
+    try {
+      await fetch(`https://api.telegram.org/bot${TELE_BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELE_CHAT_ID,
+          text: lines.join("\n"),
+          parse_mode: "Markdown"
+        })
+      });
+    } catch (e) {
+      console.warn("Telegram notify failed:", e);
+    }
+  }
+
+  function findOrdersArray() {
+    if (window.state && Array.isArray(window.state.orders)) return window.state.orders;
+    if (Array.isArray(window.orders)) return window.orders;
+    if (window.appState && Array.isArray(window.appState.orders)) return window.appState.orders;
+    return [];
+  }
+
+  function injectCountdownBadgesIntoDOM() {
+    const orders = findOrdersArray();
+    const map = new Map();
+    for (const o of orders) {
+      const id = String(o?.id ?? o?.orderCode ?? o?.code ?? o?.key ?? "");
+      if (id) map.set(id, o);
+    }
+
+    document.querySelectorAll("[data-order-id], [data-id], .order-item, .order-card, tr").forEach((el) => {
+      let id = el.getAttribute("data-order-id") || el.getAttribute("data-id") || "";
+      if (!id) {
+        const m = (el.textContent || "").match(/\b(ORD|DH|LK)[-_#]?[A-Z0-9]{3,}\b/i);
+        if (m) id = m[0];
+      }
+      if (!id || !map.has(String(id))) return;
+
+      const order = map.get(String(id));
+      normalizeOrderTiming(order, false);
+      const info = getCountdownInfo(order);
+
+      let box = el.querySelector(".locket-countdown-box");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "locket-countdown-box";
+        box.style.cssText = "margin-top:6px;padding:6px 8px;border-radius:8px;background:#eef6ff;color:#0f3d6e;font-size:12px;line-height:1.4;";
+        box.innerHTML = `<div>⏳ <strong class="locket-cd-text"></strong></div><div class="locket-cd-meta" style="opacity:.8;font-size:11px;"></div>`;
+        el.appendChild(box);
+      }
+
+      const cdEl = box.querySelector(".locket-cd-text");
+      const metaEl = box.querySelector(".locket-cd-meta");
+      if (cdEl && cdEl.textContent !== info.countdown) cdEl.textContent = info.countdown;
+      if (metaEl && metaEl.textContent !== info.meta) metaEl.textContent = info.meta;
+    });
+  }
+
+  // Tự bọc các hàm toàn cục nếu tồn tại trong file
+  function hookExistingFunctions() {
+    const fnNames = Object.getOwnPropertyNames(window).filter((k) => typeof window[k] === "function");
+    for (const name of fnNames) {
+      if (name.startsWith("__locketHooked_")) continue;
+      const lower = name.toLowerCase();
+
+      if (lower.includes("createorder") || lower.includes("addorder") || lower.includes("submitorder") || lower.includes("placeorder")) {
+        const orig = window[name];
+        window[name] = async function (...args) {
+          const res = await orig.apply(this, args);
+          const list = findOrdersArray();
+          const latest = (res && typeof res === "object" && (res.id || res.orderCode || res.packageName)) ? res : list[0] || list[list.length - 1];
+          if (latest) {
+            normalizeOrderTiming(latest, false);
+            sendTelegramOrder(latest, "ĐƠN HÀNG MỚI");
+          }
+          setTimeout(injectCountdownBadgesIntoDOM, 120);
+          return res;
+        };
+        window["__locketHooked_" + name] = true;
+      }
+
+      if (lower.includes("approve") || lower.includes("activate") || lower.includes("dns") || lower.includes("confirmtransfer") || lower.includes("paid")) {
+        const orig = window[name];
+        window[name] = async function (...args) {
+          const res = await orig.apply(this, args);
+          const list = findOrdersArray();
+          const targetId = args[0] && (typeof args[0] === "string" || typeof args[0] === "number") ? String(args[0]) : null;
+          const target = targetId
+            ? list.find((o) => String(o?.id ?? o?.orderCode ?? o?.code ?? "") === targetId)
+            : (list[0] || null);
+          if (target) {
+            normalizeOrderTiming(target, true);
+            const isCk = lower.includes("transfer") || lower.includes("paid") || lower.includes("ck");
+            sendTelegramOrder(target, isCk ? "KHÁCH ĐÃ BÁO CK" : "ĐÃ KÍCH / CẤP DNS");
+          }
+          setTimeout(injectCountdownBadgesIntoDOM, 120);
+          return res;
+        };
+        window["__locketHooked_" + name] = true;
+      }
+    }
+  }
+
+  window.LocketStoreHelper = {
+    notifyOrder: sendTelegramOrder,
+    normalizeOrderTiming,
+    getCountdownInfo,
+    refreshCountdowns: injectCountdownBadgesIntoDOM
+  };
+
+  setInterval(injectCountdownBadgesIntoDOM, 1000);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      hookExistingFunctions();
+      injectCountdownBadgesIntoDOM();
+    });
+  } else {
+    hookExistingFunctions();
+    injectCountdownBadgesIntoDOM();
+  }
+})();
     </script>
 </body>
 </html>
