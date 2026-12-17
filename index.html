@@ -2431,6 +2431,310 @@ Lưu ý: Nếu chưa lên Gold, hãy xóa app Locket và tải lại từ App St
     injectDnsExpiryBadgesIntoDOM();
   }
 })();
+        // ================= LOCKET STORE: GỘP BẮT ĐƠN + 1 NÚT DNS + ĐẾM NGƯỢC VÀO LOCKETTELEHUB =================
+(() => {
+  if (window.__LOCKET_HUB_BOUND_ALL__) return;
+  window.__LOCKET_HUB_BOUND_ALL__ = true;
+
+  const BOT_TOKEN = "8912203958:AAFNAN4WQ9TpGGEHaDki3HrQtApoIUVs7Po";
+  const CHAT_ID = "8869759964";
+  const sentKeys = new Set();
+  const expiredIds = new Set();
+  let lastOrderTriggerAt = 0;
+
+  // 1. Đầu mối gửi thông báo Telegram chung
+  async function sendToHub({ type = "INFO", order = {}, extra = "" } = {}) {
+    if (!window.LocketTeleHub) {
+      const id = String(order?.id ?? order?.orderCode ?? order?.code ?? order?.key ?? "N/A");
+      const key = `${type}:${id}:${extra}`;
+      if (sentKeys.has(key)) return;
+      sentKeys.add(key);
+
+      const nowStr = new Date().toLocaleString("vi-VN");
+      const pkg = order?.packageName || order?.pkgName || order?.plan || order?.item || order?.pkg || extra || "Gói Locket Store";
+      const price = order?.price || order?.amount || order?.total || "";
+      const boughtStr = order?.dnsBoughtAt ? new Date(order.dnsBoughtAt).toLocaleString("vi-VN") : nowStr;
+      const expiresStr =
+        order?.dnsExpiresAt === Infinity || order?.expiresAt === "lifetime"
+          ? "Vô thời hạn"
+          : order?.dnsExpiresAt
+          ? new Date(order.dnsExpiresAt).toLocaleString("vi-VN")
+          : "Đang cập nhật";
+
+      const title =
+        type === "NEW_ORDER"
+          ? "🛒 ĐƠN HÀNG MỚI - LOCKET STORE"
+          : type === "EXPIRED"
+          ? "⏰ DNS ĐÃ HẾT HẠN - LOCKET STORE"
+          : "🔔 THÔNG BÁO - LOCKET STORE";
+
+      const lines = [
+        title,
+        `• Mã đơn: ${id}`,
+        `• Gói / Chi tiết: ${pkg}`,
+        price ? `• Giá: ${price}` : null,
+        `• Mua DNS: ${boughtStr}`,
+        `• Hết hạn DNS: ${expiresStr}`,
+        `• Thời gian: ${nowStr}`
+      ].filter(Boolean);
+
+      try {
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: CHAT_ID, text: lines.join("\n") })
+        });
+      } catch {}
+      return;
+    }
+
+    const id = String(order?.id ?? order?.orderCode ?? order?.code ?? order?.key ?? "N/A");
+    const key = `${type}:${id}:${extra}`;
+    if (sentKeys.has(key)) return;
+    sentKeys.add(key);
+    await window.LocketTeleHub.send({ type, order, extra });
+  }
+
+  function toMs(v) {
+    if (!v && v !== 0) return null;
+    if (typeof v === "number" && Number.isFinite(v)) return v;
+    const p = Date.parse(v);
+    return Number.isNaN(p) ? null : p;
+  }
+
+  function fmtVN(ms) {
+    if (!ms || !Number.isFinite(ms)) return "Chưa có";
+    return new Date(ms).toLocaleString("vi-VN", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+  }
+
+  function getDurationMs(order = {}) {
+    const raw = `${order.packageName || order.pkgName || order.plan || order.item || order.pkg || order.duration || ""} ${document.body ? document.body.innerText.slice(0, 1500) : ""}`
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    if (
+      order.isLifetime === true ||
+      order.lifetime === true ||
+      order.durationDays === "lifetime" ||
+      order.durationDays === Infinity ||
+      /\b(vinh vien|vo thoi han|lifetime|forever|vv)\b/.test(raw)
+    ) {
+      return Infinity;
+    }
+    if (typeof order.durationDays === "number" && order.durationDays > 0) {
+      return order.durationDays * 86400000;
+    }
+    if (/\b(1\s*nam|365\s*ngay|1\s*year|1y)\b/.test(raw)) return 365 * 86400000;
+    if (/\b(1\s*ngay|24\s*h|1\s*day|1d)\b/.test(raw)) return 1 * 86400000;
+
+    const m = raw.match(/(\d+)\s*(ngay|day|d)\b/);
+    return m ? Number(m[1]) * 86400000 : 86400000;
+  }
+
+  function calcDns(order = {}, now = Date.now()) {
+    const boughtAt =
+      toMs(order.dnsBoughtAt) ||
+      toMs(order.dnsAt) ||
+      toMs(order.activatedAt) ||
+      toMs(order.createdAt) ||
+      now;
+    order.dnsBoughtAt = boughtAt;
+
+    const dur = getDurationMs(order);
+    if (dur === Infinity) {
+      order.dnsExpiresAt = Infinity;
+      return {
+        boughtAt,
+        expiresAt: Infinity,
+        isExpired: false,
+        boughtText: fmtVN(boughtAt),
+        expiresText: "Vô thời hạn",
+        countdownText: "Vô thời hạn — Không hết hạn"
+      };
+    }
+
+    const expiresAt = toMs(order.dnsExpiresAt) || toMs(order.expiresAt) || (boughtAt + dur);
+    order.dnsExpiresAt = expiresAt;
+    const diff = expiresAt - now;
+
+    if (diff <= 0) {
+      return {
+        boughtAt,
+        expiresAt,
+        isExpired: true,
+        boughtText: fmtVN(boughtAt),
+        expiresText: fmtVN(expiresAt),
+        countdownText: "Đã hết hạn DNS"
+      };
+    }
+
+    const sec = Math.floor(diff / 1000);
+    const days = Math.floor(sec / 86400);
+    const hrs = Math.floor((sec % 86400) / 3600);
+    const mins = Math.floor((sec % 3600) / 60);
+    const secs = sec % 60;
+    const hh = String(hrs).padStart(2, "0");
+    const mm = String(mins).padStart(2, "0");
+    const ss = String(secs).padStart(2, "0");
+
+    return {
+      boughtAt,
+      expiresAt,
+      isExpired: false,
+      boughtText: fmtVN(boughtAt),
+      expiresText: fmtVN(expiresAt),
+      countdownText: days > 0 ? `Còn ${days} ngày ${hh}:${mm}:${ss}` : `Còn ${hh}:${mm}:${ss}`
+    };
+  }
+
+  function getOrders() {
+    if (window.state && Array.isArray(window.state.orders)) return window.state.orders;
+    if (Array.isArray(window.orders)) return window.orders;
+    if (window.appState && Array.isArray(window.appState.orders)) return window.appState.orders;
+    return [];
+  }
+
+  // 2. Gộp thành 1 nút DNS duy nhất
+  function unifyDnsButton() {
+    document.querySelectorAll(".order-item, .order-card, .dns-box, .dns-actions, tr, div").forEach((el) => {
+      if (el.children.length > 18) return;
+      const btns = Array.from(el.querySelectorAll("button, a")).filter((b) => {
+        if (b.dataset.locketDnsOne === "1") return false;
+        const t = (b.innerText || b.textContent || "").toLowerCase();
+        return t.includes("dns") && (t.includes("copy") || t.includes("sao chép") || t.includes("mở") || t.includes("open"));
+      });
+
+      if (btns.length > 1) {
+        const mainBtn = btns[0];
+        mainBtn.dataset.locketDnsOne = "1";
+        const href = mainBtn.getAttribute("href");
+        const val = mainBtn.dataset.dns || mainBtn.getAttribute("data-dns") || href || "";
+        mainBtn.textContent = "DNS";
+        mainBtn.addEventListener("click", (ev) => {
+          if (href && href !== "#" && !href.startsWith("javascript:")) return;
+          if (val) {
+            ev.preventDefault();
+            navigator.clipboard?.writeText(val).catch(() => {});
+          }
+        });
+        for (let i = 1; i < btns.length; i++) btns[i].remove();
+      }
+    });
+  }
+
+  // 3. Hiển thị thời gian mua, hết hạn DNS, đếm ngược và báo hết hạn qua Hub
+  function updateDnsTimers() {
+    const now = Date.now();
+    const list = getOrders();
+    const map = new Map();
+    for (const o of list) {
+      const k = String(o?.id ?? o?.orderCode ?? o?.code ?? o?.key ?? "");
+      if (k) map.set(k, o);
+    }
+
+    document.querySelectorAll("[data-order-id], [data-id], .order-item, .order-card, tr").forEach((el) => {
+      if (el.querySelector("table")) return;
+      let orderId = el.getAttribute("data-order-id") || el.getAttribute("data-id") || "";
+      if (!orderId) {
+        const m = (el.textContent || "").match(/\b(ORD|DH|LK)[-_#]?[A-Z0-9]{2,}\b/i);
+        if (m) orderId = m[0];
+      }
+      if (!orderId) return;
+
+      const order = map.get(String(orderId)) || { id: orderId, createdAt: now };
+      const info = calcDns(order, now);
+
+      if (info.isExpired && !expiredIds.has(String(orderId))) {
+        expiredIds.add(String(orderId));
+        sendToHub({ type: "EXPIRED", order });
+      }
+
+      let box = el.querySelector(".locket-hub-timer");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "locket-hub-timer";
+        box.style.cssText =
+          "margin-top:8px;padding:8px 10px;border-radius:10px;background:#f0f7ff;border:1px solid #bfdbfe;color:#0f172a;font-size:12px;line-height:1.5;";
+        box.innerHTML = `
+          <div class="locket-hb-buy"></div>
+          <div class="locket-hb-exp"></div>
+          <div class="locket-hb-cd" style="font-weight:700;margin-top:2px;"></div>
+        `;
+        el.appendChild(box);
+      }
+
+      const bEl = box.querySelector(".locket-hb-buy");
+      const eEl = box.querySelector(".locket-hb-exp");
+      const cEl = box.querySelector(".locket-hb-cd");
+
+      const buyText = `🕒 Mua DNS: ${info.boughtText}`;
+      const expText = `⌛ Hết hạn DNS: ${info.expiresText}`;
+      const cdText = info.isExpired ? "⛔ Đã hết hạn DNS" : `⏳ Đếm ngược: ${info.countdownText}`;
+
+      if (bEl && bEl.textContent !== buyText) bEl.textContent = buyText;
+      if (eEl && eEl.textContent !== expText) eEl.textContent = expText;
+      if (cEl && cEl.textContent !== cdText) {
+        cEl.textContent = cdText;
+        cEl.style.color = info.isExpired ? "#dc2626" : "#0369a1";
+      }
+    });
+  }
+
+  // 4. Bắt nút mua hàng gửi thẳng qua Hub
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, [role='button'], input[type='submit']");
+    if (!btn) return;
+    const label = (btn.innerText || btn.value || btn.textContent || "").toLowerCase();
+    if (
+      label.includes("mua") ||
+      label.includes("đặt") ||
+      label.includes("thanh toán") ||
+      label.includes("tạo đơn")
+    ) {
+      const now = Date.now();
+      if (now - lastOrderTriggerAt < 1500) return;
+      lastOrderTriggerAt = now;
+
+      const wrap = btn.closest("form, .modal, .card, div") || document.body;
+      const vals = Array.from(wrap.querySelectorAll("input, select, textarea"))
+        .map((i) => (i.value || "").trim())
+        .filter(Boolean);
+      const summary = vals.length ? vals.join(" | ") : (btn.innerText || "Đơn mới").trim();
+
+      setTimeout(() => {
+        const list = getOrders();
+        const order = list[0] || list[list.length - 1] || { createdAt: Date.now(), packageName: summary };
+        calcDns(order, Date.now());
+        sendToHub({ type: "NEW_ORDER", order, extra: summary });
+        unifyDnsButton();
+        updateDnsTimers();
+      }, 250);
+    }
+  }, true);
+
+  setInterval(() => {
+    unifyDnsButton();
+    updateDnsTimers();
+  }, 1000);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      unifyDnsButton();
+      updateDnsTimers();
+    });
+  } else {
+    unifyDnsButton();
+    updateDnsTimers();
+  }
+})();
     </script>
 </body>
 </html>
