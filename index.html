@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Locket Store - Locket Gold iOS Chính Hãng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Thiết lập cơ bản và chống tràn ngang trên thiết bị di động */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #9AD0FF 0%, #CBE8FF 48%, #EDF7FF 100%);
+            min-height: 100vh;
+            color: #0F2942;
+            letter-spacing: -0.01em;
+        }
+
+        /* Tiêu đề thương hiệu xanh trời nổi khối nhẹ nhàng */
+        .sky-title {
+            color: #1A73E8;
+            letter-spacing: -0.025em;
+            text-shadow:
+                -2px -2px 0 #FFFFFF,
+                2px -2px 0 #FFFFFF,
+                -2px 2px 0 #FFFFFF,
+                2px 2px 0 #FFFFFF,
+                0 3px 0 #1456B8,
+                0 6px 12px rgba(20, 86, 184, 0.16);
+        }
+
+        /* Thẻ gói Locket Gold 1 Năm (Hồng pastel) & Vĩnh Viễn (Vàng pastel) */
+        .pkg-pink {
+            background: #FFF5F8;
+            border: 2px solid #F472B6;
+            box-shadow: 0 10px 22px -8px rgba(236, 72, 153, 0.16);
+        }
+        .pkg-gold {
+            background: #FFFDF2;
+            border: 2px solid #F59E0B;
+            box-shadow: 0 10px 22px -8px rgba(245, 158, 11, 0.16);
+        }
+
+        /* Hiệu ứng chuyển động nhẹ nhàng cho mây nhỏ ở viền ngoài */
+        @keyframes floatCloudLeft {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(4px, -5px, 0); }
+        }
+        @keyframes floatCloudRight {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(-4px, 5px, 0); }
+        }
+        @keyframes softBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .cloud-left {
+            animation: floatCloudLeft 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .cloud-right {
+            animation: floatCloudRight 17s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .soft-bob {
+            animation: softBob 3.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="relative pb-24 selection:bg-sky-200 selection:text-sky-950">
+
+    <!-- MÂY NHỎ (52px - 72px) TRÔI NHẸ DỌC HAI MÉP NGOÀI, KHÔNG CHE NỘI DUNG -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <svg class="cloud-left absolute top-16 left-[-14px] w-[54px] sm:w-[68px] opacity-85 text-white" viewBox="0 0 240 100" fill="currentColor">
+            <path d="M55,85 H185 C210,85 225,70 225,52 C225,35 210,22 192,22 C188,22 184,23 180,24 C172,10 156,2 138,2 C114,2 94,17 88,38 C83,36 77,35 71,35 C48,35 30,50 30,68 C30,78 41,85 55,85 Z"/>
+        </svg>
+        <svg class="cloud-right absolute top-32 right-[-14px] w-[56px] sm:w-[72px] opacity-85 text-white" viewBox="0 0 240 100" fill="currentColor">
+            <path d="M55,85 H185 C210,85 225,70 225,52 C225,35 210,22 192,22 C188,22 184,23 180,24 C172,10 156,2 138,2 C114,2 94,17 88,38 C83,36 77,35 71,35 C48,35 30,50 30,68 C30,78 41,85 55,85 Z"/>
+        </svg>
+        <svg class="cloud-left absolute top-[56%] left-[-14px] w-[52px] sm:w-[66px] opacity-80 text-white" viewBox="0 0 240 100" fill="currentColor">
+            <path d="M55,85 H185 C210,85 225,70 225,52 C225,35 210,22 192,22 C188,22 184,23 180,24 C172,10 156,2 138,2 C114,2 94,17 88,38 C83,36 77,35 71,35 C48,35 30,50 30,68 C30,78 41,85 55,85 Z"/>
+        </svg>
+        <svg class="cloud-right absolute bottom-28 right-[-14px] w-[54px] sm:w-[68px] opacity-85 text-white" viewBox="0 0 240 100" fill="currentColor">
+            <path d="M55,85 H185 C210,85 225,70 225,52 C225,35 210,22 192,22 C188,22 184,23 180,24 C172,10 156,2 138,2 C114,2 94,17 88,38 C83,36 77,35 71,35 C48,35 30,50 30,68 C30,78 41,85 55,85 Z"/>
+        </svg>
+    </div>
+
+    <!-- THANH ĐẦU TRANG GỌN GÀNG (CHỈ 4 NÚT: ĐĂNG NHẬP, ĐĂNG KÝ, ƯU ĐÃI, ADMIN) -->
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-sky-200/80">
+        <div class="max-w-3xl mx-auto px-2.5 sm:px-4 py-2 flex items-center justify-center">
+            <!-- Trạng thái khách chưa đăng nhập -->
+            <div id="guest-bar" class="flex items-center justify-center gap-1.5 sm:gap-2.5 flex-nowrap">
+                <button type="button" onclick="openAuthModal('login', false)" class="px-3 sm:px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 text-[#1565D8] font-bold text-[11px] sm:text-xs border border-sky-300 transition active:scale-95 whitespace-nowrap shrink-0">
+                    Đăng nhập
+                </button>
+                <button type="button" onclick="openAuthModal('register', false)" class="px-3 sm:px-3.5 py-1.5 rounded-full bg-[#1A73E8] hover:brightness-105 text-white font-bold text-[11px] sm:text-xs shadow-2xs transition active:scale-95 whitespace-nowrap shrink-0">
+                    Đăng ký
+                </button>
+                <button type="button" onclick="openPromoModal()" class="px-3 sm:px-3.5 py-1.5 rounded-full bg-[#FFF7D6] hover:bg-amber-200/80 text-amber-950 font-bold text-[11px] sm:text-xs border border-amber-300 transition active:scale-95 whitespace-nowrap shrink-0">
+                    Ưu đãi
+                </button>
+                <button type="button" onclick="openAdminSectionOrModal()" class="px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-[11px] sm:text-xs shadow-2xs transition active:scale-95 whitespace-nowrap shrink-0">
+                    Admin
+                </button>
+            </div>
+
+            <!-- Trạng thái thành viên đã đăng nhập -->
+            <div id="member-bar" class="hidden items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
+                <div class="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-300 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold text-sky-950 whitespace-nowrap">
+                    <span id="top-username">Thành viên</span>
+                    <span class="text-sky-400">•</span>
+                    <span id="top-loyalty" class="text-[#1A73E8] font-extrabold">0/10 đơn</span>
+                </div>
+                <button type="button" onclick="openPromoModal()" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FFF7D6] hover:bg-amber-200/80 text-amber-950 font-bold text-[11px] sm:text-xs border border-amber-300 active:scale-95 whitespace-nowrap">
+                    Ưu đãi
+                </button>
+                <button type="button" onclick="logoutMember()" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] sm:text-xs border border-rose-200 active:scale-95 whitespace-nowrap">
+                    Đăng xuất
+                </button>
+                <button type="button" onclick="openAdminSectionOrModal()" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-slate-900 text-amber-300 font-bold text-[11px] sm:text-xs active:scale-95 whitespace-nowrap">
+                    Admin
+                </button>
+            </div>
+
+            <!-- Trạng thái Admin đã đăng nhập -->
+            <div id="admin-top-bar" class="hidden items-center justify-center gap-2 flex-nowrap">
+                <button type="button" onclick="scrollToAdminSection()" class="px-3.5 py-1.5 rounded-full bg-slate-900 text-amber-300 font-extrabold text-xs border border-amber-300/60 active:scale-95 whitespace-nowrap">
+                    Bảng Quản Trị Admin
+                </button>
+                <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs active:scale-95 whitespace-nowrap">
+                    Thoát Admin
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-3xl mx-auto px-2.5 sm:px-4 pt-4 sm:pt-6">
+
+        <!-- BANNER TIÊU ĐỀ LOCKET STORE -->
+        <section class="text-center mb-4 sm:mb-5">
+            <div class="inline-flex items-center justify-center gap-3">
+                <div class="w-[52px] h-[52px] sm:w-[60px] sm:h-[60px] soft-bob shrink-0">
+                    <div class="w-full h-full rounded-[16px] sm:rounded-[18px] bg-gradient-to-b from-[#232326] to-[#141416] border-2 border-white shadow-md flex items-center justify-center">
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8 drop-shadow-[0_2px_4px_rgba(255,208,0,0.45)]" viewBox="0 0 24 24">
+                            <defs>
+                                <linearGradient id="locketHeartMain" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFE45E"/>
+                                    <stop offset="100%" stop-color="#FFD000"/>
+                                </linearGradient>
+                            </defs>
+                            <path fill="url(#locketHeartMain)" stroke="#FFF2A6" stroke-width="0.5" d="M12 20.8c-.3 0-.6-.1-.8-.3C6.1 16 2.5 12.7 2.5 8.6 2.5 5.6 4.8 3.4 7.7 3.4c1.7 0 3.3.8 4.3 2.1 1-1.3 2.6-2.1 4.3-2.1 2.9 0 5.2 2.2 5.2 5.2 0 4.1-3.6 7.4-8.7 11.9-.2.2-.5.3-.8.3z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <h1 class="sky-title text-[28px] sm:text-[42px] font-black leading-none">Locket Store</h1>
+                    <div class="mt-1.5 inline-block bg-white/95 border border-sky-200 px-2.5 sm:px-3.5 py-0.5 rounded-full shadow-2xs text-[10.5px] sm:text-xs font-bold text-sky-900 whitespace-nowrap">
+                        Locket Gold chính hãng • Uy tín • Giá siêu tốt
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DẢI DÙNG THỬ 1 NGÀY — MIỄN PHÍ 0Đ (KHÔNG BỊ XUỐNG DÒNG LỆCH LẠC TRÊN MOBILE) -->
+        <section class="mb-5">
+            <div class="bg-white/95 border border-sky-300 rounded-2xl sm:rounded-3xl px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 shadow-2xs">
+                <div class="w-10 h-10 rounded-full bg-sky-100 border border-sky-200 flex items-center justify-center text-[#1A73E8] shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="text-[12px] sm:text-sm font-extrabold text-sky-950 leading-tight whitespace-nowrap">
+                        Dùng thử 1 ngày — <span class="text-[#1A73E8]">Miễn phí 0đ</span>
+                    </div>
+                    <p class="text-[10.5px] sm:text-xs font-medium text-slate-600 leading-snug mt-0.5">
+                        Trải nghiệm full tính năng Locket Gold trong 24h (yêu cầu đăng nhập)
+                    </p>
+                </div>
+                <button type="button" onclick="openTrialModal()" class="shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl bg-[#1A73E8] hover:brightness-105 text-white font-bold text-xs shadow-2xs active:scale-95 transition">
+                    Dùng thử
+                </button>
+            </div>
+        </section>
+
+        <!-- HAI THẺ LOCKET GOLD SONG SONG (1 NĂM HỒNG PASTEL | VĨNH VIỄN VÀNG PASTEL) -->
+        <section class="grid grid-cols-2 gap-2.5 sm:gap-4 mb-4 items-stretch pt-2.5">
+            <!-- Gói 1 Năm (39.000đ - Tông Hồng Pastel) -->
+            <div class="pkg-pink rounded-3xl p-2.5 sm:p-5 pt-5 sm:pt-6 relative flex flex-col justify-between min-w-0">
+                <div>
+                    <div class="flex justify-center -mt-8 sm:-mt-9 mb-2.5">
+                        <div class="inline-flex items-center gap-1 bg-gradient-to-r from-[#EC4899] to-[#F43F5E] text-white font-bold text-[10px] sm:text-xs px-2.5 sm:px-3.5 py-1 rounded-full border-2 border-white shadow-2xs whitespace-nowrap">
+                            <span>👑</span>
+                            <span>Locket Gold iOS</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start justify-between gap-1.5 mb-3">
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-base font-bold text-pink-950">1 Năm</div>
+                            <div class="text-[19px] sm:text-3xl font-black text-pink-600 leading-none mt-0.5 whitespace-nowrap">39.000đ</div>
+                            <div class="h-1 w-14 sm:w-24 bg-pink-300 rounded-full mt-1.5"></div>
+                        </div>
+                        <div class="w-[38px] h-[38px] sm:w-[46px] sm:h-[46px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#232326] to-[#141416] border border-pink-300 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24">
+                                <path fill="#FFD000" stroke="#FFF2A6" stroke-width="0.5" d="M12 20.8c-.3 0-.6-.1-.8-.3C6.1 16 2.5 12.7 2.5 8.6 2.5 5.6 4.8 3.4 7.7 3.4c1.7 0 3.3.8 4.3 2.1 1-1.3 2.6-2.1 4.3-2.1 2.9 0 5.2 2.2 5.2 5.2 0 4.1-3.6 7.4-8.7 11.9-.2.2-.5.3-.8.3z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <ul class="space-y-1.5 sm:space-y-2 text-[10.5px] sm:text-xs font-semibold text-slate-800 mb-4 leading-snug">
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-pink-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>Có mic khi quay video</span></li>
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-pink-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>Quay video lên đến 60 giây</span></li>
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-pink-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>Nhiều filter đa dạng</span></li>
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-pink-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>AI thông minh hỗ trợ ảnh & sticker</span></li>
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-pink-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>Photobook tạo album ảnh</span></li>
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-pink-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>Tặng kèm bộ 5 app VIP</span></li>
+                    </ul>
+                </div>
+                <button type="button" onclick="openCheckoutModal('1year')" class="mt-auto w-full py-2.5 px-2 rounded-2xl bg-gradient-to-r from-[#EC4899] to-[#F43F5E] hover:brightness-105 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap shadow-sm active:scale-95 transition">
+                    Chọn Gói 1 Năm
+                </button>
+            </div>
+
+            <!-- Gói Vĩnh Viễn (59.000đ - Tông Vàng Pastel) -->
+            <div class="pkg-gold rounded-3xl p-2.5 sm:p-5 pt-5 sm:pt-6 relative flex flex-col justify-between min-w-0">
+                <div>
+                    <div class="flex justify-center -mt-8 sm:-mt-9 mb-2.5">
+                        <div class="inline-flex items-center gap-1 bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white font-bold text-[10px] sm:text-xs px-2 sm:px-3 py-1 rounded-full border-2 border-white shadow-2xs whitespace-nowrap">
+                            <span>👑</span>
+                            <span>Locket Gold</span>
+                            <span class="bg-white text-amber-800 text-[8px] sm:text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">HOT NHẤT</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start justify-between gap-1.5 mb-3">
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-base font-bold text-amber-950">Vĩnh Viễn</div>
+                            <div class="text-[19px] sm:text-3xl font-black text-amber-600 leading-none mt-0.5 whitespace-nowrap">59.000đ</div>
+                            <div class="h-1 w-14 sm:w-24 bg-amber-300 rounded-full mt-1.5"></div>
+                        </div>
+                        <div class="w-[38px] h-[38px] sm:w-[46px] sm:h-[46px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#232326] to-[#141416] border border-amber-300 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24">
+                                <path fill="#FFD000" stroke="#FFF2A6" stroke-width="0.5" d="M12 20.8c-.3 0-.6-.1-.8-.3C6.1 16 2.5 12.7 2.5 8.6 2.5 5.6 4.8 3.4 7.7 3.4c1.7 0 3.3.8 4.3 2.1 1-1.3 2.6-2.1 4.3-2.1 2.9 0 5.2 2.2 5.2 5.2 0 4.1-3.6 7.4-8.7 11.9-.2.2-.5.3-.8.3z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <ul class="space-y-1.5 sm:space-y-2 text-[10.5px] sm:text-xs font-semibold text-slate-800 mb-4 leading-snug">
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>Có mic khi quay video</span></li>
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>Quay video lên đến 60 giây</span></li>
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>Nhiều filter đa dạng</span></li>
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>AI thông minh hỗ trợ ảnh & sticker</span></li>
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>Photobook tạo album ảnh</span></li>
+                        <li class="flex items-start gap-1.5"><span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 text-[9px] mt-0.5">✓</span><span>Tặng kèm bộ 5 app VIP</span></li>
+                    </ul>
+                </div>
+                <button type="button" onclick="openCheckoutModal('lifetime')" class="mt-auto w-full py-2.5 px-2 rounded-2xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] hover:brightness-105 text-white font-extrabold text-[11px] sm:text-xs whitespace-nowrap shadow-sm active:scale-95 transition">
+                    Chọn Vĩnh Viễn
+                </button>
+            </div>
+        </section>
+
+        <!-- GÓI CAPTION (TỐI ĐA 20 GÓI - 7.000Đ/GÓI MUA LẺ, 5.000Đ/GÓI MUA KÈM - 1 GHI CHÚ LÀ 1 DÒNG) -->
+        <section class="mb-5">
+            <div class="bg-white/95 border-2 border-[#7CC0FF] rounded-3xl px-3.5 sm:px-5 py-3.5 space-y-2.5 shadow-2xs">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-[#1A73E8] shrink-0">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                                <circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Gói Caption — <span class="text-[#1A73E8]">7.000đ/gói</span></div>
+                            <div class="text-[10.5px] sm:text-xs font-medium text-slate-600 leading-snug">Mua kèm Locket Gold chỉ <span class="text-pink-600 font-bold">5.000đ/gói</span> (tối đa 20 gói)</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <div class="flex items-center gap-1 bg-sky-50 border border-sky-200 rounded-full px-1.5 py-0.5">
+                            <button type="button" onclick="changeCardCaptionQty(-1)" class="w-6 h-6 rounded-full bg-white hover:bg-sky-100 text-slate-900 font-extrabold flex items-center justify-center active:scale-90">−</button>
+                            <span id="card-caption-qty" class="min-w-[20px] text-center font-extrabold text-[#1A73E8] text-xs">1</span>
+                            <button type="button" onclick="changeCardCaptionQty(1)" class="w-6 h-6 rounded-full bg-[#1A73E8] text-white font-extrabold flex items-center justify-center active:scale-90">+</button>
+                        </div>
+                        <button type="button" onclick="openCheckoutModal('caption', cardCaptionQty)" class="px-3 py-2 rounded-2xl bg-[#1A73E8] hover:brightness-105 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap shadow-2xs active:scale-95 transition">
+                            Chọn mua
+                        </button>
+                    </div>
+                </div>
+                <div class="pt-1 border-t border-sky-100">
+                    <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-700 mb-1">
+                        <span>✍️ Ghi chú Caption (1 ghi chú là 1 dòng — tối đa 20 dòng)</span>
+                        <span id="card-caption-line-count" class="text-[#1A73E8] whitespace-nowrap shrink-0">0 / 20</span>
+                    </div>
+                    <textarea id="card-caption-notes" rows="2" oninput="onCardCaptionNotesInput()"
+                        placeholder="Nhập nội dung Caption, 1 ghi chú là 1 dòng..."
+                        class="w-full px-3 py-2 rounded-2xl bg-sky-50/60 border border-sky-200 focus:border-[#1A73E8] focus:outline-none text-xs font-medium leading-relaxed resize-y"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- BỘ 5 QUÀ TẶNG ĐI KÈM (LƯỚI 5 CỘT ĐỀU ĐẶN VỚI SVG SẮC NÉT) -->
+        <section class="bg-[#FFFDF5] border-2 border-[#F5CF6B] rounded-3xl p-2.5 sm:p-4 pt-5 mb-5 relative mt-3 shadow-2xs">
+            <div class="flex justify-center -mt-8 mb-3">
+                <div class="inline-flex items-center gap-1.5 bg-[#F6C958] text-slate-950 font-extrabold text-[11px] sm:text-sm px-3.5 sm:px-4 py-1 rounded-full border-2 border-white shadow-2xs whitespace-nowrap">
+                    <span>⭐</span>
+                    <span>Quà tặng — Áp dụng cho cả 2 gói !</span>
+                    <span>⭐</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-5 gap-1 sm:gap-2 text-center">
+                <!-- YouTube Premium -->
+                <div class="bg-white rounded-2xl p-1.5 sm:p-2 border border-amber-200/80 flex flex-col items-center justify-center min-w-0">
+                    <div class="w-10 h-10 rounded-[12px] bg-[#FF0000] flex items-center justify-center mb-1.5 shrink-0 shadow-2xs">
+                        <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+                            <rect x="2" y="6" width="24" height="16" rx="4.5" fill="#FF0000"/>
+                            <path d="M11.6 10.4L18.2 14L11.6 17.6V10.4Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <span class="text-[9px] sm:text-[11px] font-bold text-slate-800 leading-tight">YouTube<br>Premium</span>
+                </div>
+                <!-- Spotify Premium -->
+                <div class="bg-white rounded-2xl p-1.5 sm:p-2 border border-amber-200/80 flex flex-col items-center justify-center min-w-0">
+                    <div class="w-10 h-10 rounded-[12px] bg-[#1DB954] flex items-center justify-center mb-1.5 shrink-0 shadow-2xs">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                            <path d="M6.2 9.4C10.1 8.2 14.9 8.5 18.2 10.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M7.3 12.8C10.5 11.8 14.3 12.1 17 13.7" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+                            <path d="M8.3 16C10.8 15.2 13.8 15.4 15.9 16.7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="text-[9px] sm:text-[11px] font-bold text-slate-800 leading-tight">Spotify<br>Premium</span>
+                </div>
+                <!-- Wink VIP -->
+                <div class="bg-white rounded-2xl p-1.5 sm:p-2 border border-amber-200/80 flex flex-col items-center justify-center min-w-0">
+                    <div class="w-10 h-10 rounded-[12px] bg-gradient-to-br from-[#2B95FF] to-[#0066FF] flex items-center justify-center mb-1.5 shrink-0 shadow-2xs">
+                        <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+                            <path d="M4.8 8.8L8.8 19.4C9.1 20.1 10.1 20.1 10.4 19.4L13.5 12.2C13.8 11.6 14.6 11.6 14.9 12.2L18 19.4C18.3 20.1 19.3 20.1 19.6 19.4L23.6 8.8" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="23.4" cy="7.2" r="1.4" fill="#9CE5FF"/>
+                        </svg>
+                    </div>
+                    <span class="text-[9px] sm:text-[11px] font-bold text-slate-800 leading-tight">Wink<br>VIP</span>
+                </div>
+                <!-- SoundCloud Go+ -->
+                <div class="bg-white rounded-2xl p-1.5 sm:p-2 border border-amber-200/80 flex flex-col items-center justify-center min-w-0">
+                    <div class="w-10 h-10 rounded-[12px] bg-gradient-to-b from-[#FF7700] to-[#FF3B00] flex items-center justify-center mb-1.5 shrink-0 shadow-2xs">
+                        <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+                            <path d="M13.5 10.2C14.1 9.9 14.8 9.8 15.5 9.8C18.1 9.8 20.2 11.8 20.4 14.3C20.7 14.2 21.1 14.1 21.5 14.1C23.2 14.1 24.5 15.4 24.5 17C24.5 18.6 23.2 19.9 21.5 19.9H13.5V10.2Z" fill="#FFFFFF"/>
+                            <rect x="10.8" y="11.5" width="1.5" height="8.4" rx="0.75" fill="#FFFFFF"/>
+                            <rect x="8.2" y="13.2" width="1.5" height="6.7" rx="0.75" fill="#FFFFFF"/>
+                            <rect x="5.6" y="14.5" width="1.5" height="5.4" rx="0.75" fill="#FFFFFF"/>
+                            <rect x="3.2" y="15.8" width="1.3" height="4.1" rx="0.65" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <span class="text-[9px] sm:text-[11px] font-bold text-slate-800 leading-tight">SoundCloud<br>Go+</span>
+                </div>
+                <!-- Duolingo Super -->
+                <div class="bg-white rounded-2xl p-1.5 sm:p-2 border border-amber-200/80 flex flex-col items-center justify-center min-w-0">
+                    <div class="w-10 h-10 rounded-[12px] bg-[#58CC02] flex items-center justify-center mb-1.5 shrink-0 shadow-2xs">
+                        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                            <path d="M7.5 8.5L11.5 10.5L8.2 14.5L7.5 8.5Z" fill="#46A302"/>
+                            <path d="M24.5 8.5L20.5 10.5L23.8 14.5L24.5 8.5Z" fill="#46A302"/>
+                            <ellipse cx="16" cy="17.5" rx="9.5" ry="8.5" fill="#6EE014"/>
+                            <circle cx="11.8" cy="16.5" r="4.3" fill="#B8F28A"/>
+                            <circle cx="20.2" cy="16.5" r="4.3" fill="#B8F28A"/>
+                            <circle cx="11.8" cy="16.5" r="3.2" fill="#FFFFFF"/>
+                            <circle cx="20.2" cy="16.5" r="3.2" fill="#FFFFFF"/>
+                            <circle cx="12.3" cy="16.5" r="1.7" fill="#1F2937"/>
+                            <circle cx="19.7" cy="16.5" r="1.7" fill="#1F2937"/>
+                            <circle cx="12.9" cy="15.8" r="0.6" fill="#FFFFFF"/>
+                            <circle cx="20.3" cy="15.8" r="0.6" fill="#FFFFFF"/>
+                            <path d="M14.2 19.3C14.2 18.6 17.8 18.6 17.8 19.3L16.5 21.8C16.3 22.2 15.7 22.2 15.5 21.8L14.2 19.3Z" fill="#FF9600"/>
+                        </svg>
+                    </div>
+                    <span class="text-[9px] sm:text-[11px] font-bold text-slate-800 leading-tight">Duolingo<br>Super</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- KHU VỰC ĐƠN HÀNG CỦA BẠN -->
+        <section id="customer-orders-section" class="bg-white/95 rounded-3xl border border-sky-200 shadow-2xs p-3.5 sm:p-5 mb-6">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-sky-100">
+                <div class="min-w-0">
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900">📦 Đơn Hàng Của Bạn</h2>
+                    <p id="bottom-loyalty-info" class="text-[11px] font-medium text-sky-700 leading-snug">Theo dõi trạng thái duyệt đơn và nhận Link DNS trực tiếp bên dưới.</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="syncFromCloud(true)" class="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-[#1565D8] font-bold text-[11px] border border-sky-200 active:scale-95 whitespace-nowrap">
+                        🔄 Làm mới
+                    </button>
+                    <div id="bottom-order-badge" class="hidden bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap">
+                        0/10 đơn
+                    </div>
+                </div>
+            </div>
+            <div id="bottom-orders-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- KHU VỰC QUẢN TRỊ ADMIN Ở CUỐI TRANG (ĐỒNG BỘ FIREBASE REALTIME DATABASE) -->
+        <section id="admin-bottom-section" class="hidden bg-white rounded-3xl border-2 border-[#1A73E8] shadow-lg overflow-hidden mb-6">
+            <div class="bg-slate-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-extrabold text-sm">🛡️ Quản Trị Admin — Locket Store</span>
+                    <span id="admin-firebase-badge" class="inline-flex items-center gap-1 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full text-[10px] font-bold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Firebase Realtime Online
+                    </span>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" onclick="syncFromCloud(true)" class="px-2.5 py-1 rounded-xl font-bold text-xs bg-sky-600 hover:bg-sky-500 text-white">
+                        🔄 Đồng bộ
+                    </button>
+                    <button type="button" onclick="switchAdminTab('pending')" id="atab-pending" class="px-2.5 py-1 rounded-xl font-bold text-xs bg-amber-400 text-slate-950">
+                        ⏳ Đơn Chưa Duyệt (<span id="cnt-pending">0</span>)
+                    </button>
+                    <button type="button" onclick="switchAdminTab('approved')" id="atab-approved" class="px-2.5 py-1 rounded-xl font-bold text-xs bg-slate-800 text-emerald-300 border border-slate-700">
+                        ✅ Đơn Đã Duyệt (<span id="cnt-approved">0</span>)
+                    </button>
+                    <button type="button" onclick="switchAdminTab('coupons')" id="atab-coupons" class="px-2.5 py-1 rounded-xl font-bold text-xs bg-slate-800 text-sky-200 border border-slate-700">
+                        🎟️ 50 Mã Giảm 10%
+                    </button>
+                    <button type="button" onclick="switchAdminTab('users')" id="atab-users" class="px-2.5 py-1 rounded-xl font-bold text-xs bg-slate-800 text-amber-200 border border-slate-700">
+                        👥 Thành Viên
+                    </button>
+                    <button type="button" onclick="logoutAdmin()" class="px-2.5 py-1 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold">
+                        Thoát
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-3.5 sm:p-4">
+                <div id="admin-color-legend" class="flex flex-wrap items-center justify-between gap-2 mb-3 bg-sky-50 px-3 py-2 rounded-xl border border-sky-200">
+                    <div id="admin-section-heading" class="text-xs font-bold text-slate-900">⏳ Đơn Chưa Duyệt — Dán Link DNS và bấm Duyệt & Gửi DNS</div>
+                    <div class="flex items-center gap-2 text-[11px] font-semibold">
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-300">🟩 Xanh lá: Dùng thử 0đ</span>
+                        <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-300">🟨 Vàng nhạt: Khách mua gói</span>
+                    </div>
+                </div>
+
+                <div id="apanel-orders"><div id="admin-orders-list" class="space-y-2.5"></div></div>
+
+                <div id="apanel-coupons" class="hidden space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+                        <div id="admin-coupon-summary" class="text-xs font-bold text-amber-950"></div>
+                        <button type="button" onclick="regenerateRandomCoupons()" class="px-3 py-1.5 rounded-lg bg-[#1A73E8] text-white font-bold text-xs">
+                            🔄 Tạo mới 50 mã ngẫu nhiên
+                        </button>
+                    </div>
+                    <div id="admin-coupons-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+                </div>
+
+                <div id="apanel-users" class="hidden space-y-2"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- NÚT ZALO HỖ TRỢ CỐ ĐỊNH (MỞ THẲNG ZALO ADMIN, ẨN SỐ ĐIỆN THOẠI) -->
+    <a href="https://zalo.me/84789500964" target="_blank" rel="noopener noreferrer" aria-label="Hỗ trợ qua Zalo"
+       class="fixed bottom-4 right-4 z-30 flex items-center gap-2 bg-[#0068FF] hover:brightness-105 text-white border-2 border-white rounded-full px-3.5 py-2 shadow-lg shadow-blue-900/20 active:scale-95 transition">
+        <span class="w-7 h-7 rounded-xl bg-white flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+                <rect x="2" y="2" width="28" height="28" rx="8" fill="#0068FF"/>
+                <path d="M7.5 18.5C6.8 18.5 6.5 17.7 7 17.1L11.5 11.4H7.4C6.8 11.4 6.4 11 6.4 10.4C6.4 9.8 6.8 9.4 7.4 9.4H13.4C14.1 9.4 14.5 10.2 14 10.8L9.5 16.5H13.7C14.3 16.5 14.7 16.9 14.7 17.5C14.7 18.1 14.3 18.5 13.7 18.5H7.5Z" fill="#FFFFFF"/>
+                <text x="14.6" y="18.2" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="6.4">alo</text>
+            </svg>
+        </span>
+        <span class="text-xs font-bold whitespace-nowrap">Hỗ trợ qua Zalo</span>
+    </a>
+
+    <!-- MODAL ƯU ĐÃI TÍCH LŨY 10 ĐƠN -->
+    <div id="promo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+        <div class="relative w-full max-w-sm bg-white rounded-3xl border-2 border-sky-200 shadow-2xl p-5 text-center">
+            <button type="button" onclick="closePromoModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-sky-50 text-slate-700 font-black flex items-center justify-center">✕</button>
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-2xl mb-2.5">🎁</div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-2">Ưu Đãi Tích Lũy 10 Đơn</h3>
+            <div class="mb-3 bg-sky-50 border border-sky-200 rounded-2xl p-2.5 text-left">
+                <div class="flex items-center justify-between text-[11px] font-bold text-sky-950 mb-1">
+                    <span id="promo-progress-label">Tiến độ của bạn:</span>
+                    <span id="promo-progress-count" class="text-[#1A73E8] font-extrabold">0 / 10 đơn đã duyệt</span>
+                </div>
+                <div class="w-full h-2.5 bg-sky-200/80 rounded-full overflow-hidden">
+                    <div id="promo-progress-bar" class="h-full bg-[#1A73E8] rounded-full transition-all duration-300" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-3 text-xs font-medium text-slate-800 leading-relaxed mb-3.5 text-left space-y-2">
+                <p>Khi tài khoản tích lũy đủ <strong class="text-[#1A73E8]">10 đơn đã duyệt</strong> trên hệ thống, bạn hãy chủ động bấm liên hệ <strong class="text-[#1A73E8]">Zalo Admin</strong> để nhận <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-extrabold">mã giảm giá 10%</span> cho đơn tiếp theo.</p>
+                <p class="text-[11px] text-slate-700 bg-white p-2 rounded-xl border border-sky-100">Sau khi Admin gửi mã giảm giá, hệ thống sẽ trừ 10 đơn để bạn tiếp tục tích lũy lượt mới.</p>
+            </div>
+            <div class="space-y-2">
+                <a href="https://zalo.me/84789500964" target="_blank" rel="noopener noreferrer"
+                   class="w-full py-2.5 rounded-2xl bg-[#1A73E8] hover:brightness-105 text-white font-bold text-xs sm:text-sm shadow-2xs active:scale-95 transition flex items-center justify-center gap-1.5">
+                    <span>💬</span>
+                    <span>Nhắn Zalo Admin nhận mã giảm 10%</span>
+                </a>
+                <button type="button" onclick="closePromoModal()" class="w-full py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 text-slate-700 font-bold text-xs border border-sky-200">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+        <div class="relative w-full max-w-sm bg-white rounded-3xl border-2 border-sky-200 shadow-2xl p-5">
+            <button type="button" onclick="closeAuthModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-sky-50 text-slate-700 font-black flex items-center justify-center">✕</button>
+            <div id="auth-notice-banner" class="hidden mb-3 bg-sky-50 border border-sky-300 text-sky-900 text-xs font-semibold px-3 py-2 rounded-2xl">
+                ⚡ Vui lòng đăng ký và đăng nhập tài khoản để trải nghiệm dùng thử 1 ngày.
+            </div>
+            <div class="flex gap-1.5 bg-sky-50 p-1 rounded-2xl mb-4 mr-8 border border-sky-100">
+                <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-1.5 rounded-xl font-bold text-xs bg-white text-[#1A73E8] shadow-2xs">Đăng nhập</button>
+                <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-1.5 rounded-xl font-bold text-xs text-slate-600">Đăng ký mới</button>
+            </div>
+            <form id="form-login" onsubmit="submitLogin(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Tên tài khoản</label>
+                    <input type="text" id="inp-login-user" required placeholder="Nhập tên tài khoản..." class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50/60 border border-sky-200 focus:border-[#1A73E8] focus:outline-none font-semibold text-sm">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Mật khẩu</label>
+                    <input type="password" id="inp-login-pass" required placeholder="Nhập mật khẩu..." class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50/60 border border-sky-200 focus:border-[#1A73E8] focus:outline-none font-semibold text-sm">
+                </div>
+                <div id="saved-accounts-box" class="hidden pt-1">
+                    <div class="text-[10px] font-bold text-sky-700 uppercase mb-1">⚡ Tài khoản đã lưu trên máy:</div>
+                    <div id="saved-accounts-list" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <p id="err-login" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2 rounded-xl"></p>
+                <button type="submit" class="w-full py-2.5 rounded-2xl bg-[#1A73E8] text-white font-bold text-sm">Đăng nhập</button>
+            </form>
+            <form id="form-register" onsubmit="submitRegister(event)" class="hidden space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Tên tài khoản</label>
+                    <input type="text" id="inp-reg-user" required placeholder="VD: locket_member01" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50/60 border border-sky-200 focus:border-[#1A73E8] focus:outline-none font-semibold text-sm">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Mật khẩu</label>
+                    <input type="password" id="inp-reg-pass" required placeholder="Tạo mật khẩu..." class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50/60 border border-sky-200 focus:border-[#1A73E8] focus:outline-none font-semibold text-sm">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Số điện thoại / Zalo (xác minh tài khoản & hỗ trợ đơn)</label>
+                    <input type="text" id="inp-reg-contact" placeholder="Nhập SĐT hoặc Zalo của bạn..." class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50/60 border border-sky-200 focus:border-[#1A73E8] focus:outline-none font-semibold text-sm">
+                </div>
+                <p id="err-register" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2 rounded-xl"></p>
+                <button type="submit" class="w-full py-2.5 rounded-2xl bg-[#1A73E8] text-white font-bold text-sm">Tạo tài khoản</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ĐĂNG NHẬP ADMIN -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
+        <div class="relative w-full max-w-sm bg-white rounded-3xl border-2 border-[#1A73E8] shadow-2xl overflow-hidden">
+            <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+                <span class="font-extrabold text-sm">🛡️ Đăng Nhập Quản Trị Viên</span>
+                <button type="button" onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-full bg-white/15 text-white font-black flex items-center justify-center">✕</button>
+            </div>
+            <div class="p-5">
+                <form onsubmit="submitAdminLogin(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Số điện thoại Admin</label>
+                        <input type="text" id="inp-admin-phone" required placeholder="Nhập SĐT Admin..." class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50 border border-sky-200 font-semibold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Mật khẩu</label>
+                        <input type="password" id="inp-admin-pass" required placeholder="Nhập mật khẩu..." class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50 border border-sky-200 font-semibold text-sm">
+                    </div>
+                    <p id="err-admin-login" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2 rounded-xl"></p>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1A73E8] text-white font-bold text-sm">Đăng nhập Admin</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DÙNG THỬ 1 NGÀY -->
+    <div id="trial-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="relative w-full max-w-sm bg-white rounded-3xl border-2 border-[#1A73E8] shadow-2xl p-5">
+            <button type="button" onclick="closeTrialModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-sky-50 text-slate-700 font-black flex items-center justify-center">✕</button>
+            <div class="text-center mb-3.5">
+                <div class="w-11 h-11 mx-auto rounded-2xl bg-sky-100 text-[#1A73E8] border border-sky-300 flex items-center justify-center text-lg mb-2">⚡</div>
+                <h3 class="text-base font-extrabold text-slate-900">Dùng Thử 1 Ngày (0đ)</h3>
+                <p id="trial-user-subtitle" class="text-[11px] font-medium text-slate-600 mt-0.5">Nhập Tên hoặc ID Locket để nhận Link DNS dùng thử 24h.</p>
+            </div>
+            <form onsubmit="submitTrialRequest(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Tên / ID Locket cần dùng thử <span class="text-rose-600">*</span></label>
+                    <input type="text" id="inp-trial-locket" required placeholder="VD: nguyenvana hoặc link Locket..." class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50/60 border border-sky-200 focus:border-[#1A73E8] focus:outline-none font-semibold text-sm">
+                </div>
+                <p id="err-trial-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
+                <button type="submit" class="w-full py-2.5 rounded-2xl bg-[#1A73E8] text-white font-bold text-sm active:scale-95 transition">⚡ Xác Nhận Dùng Thử</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL THANH TOÁN MB BANK & MÃ GIẢM 10% -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-slate-900/50 backdrop-blur-xs overflow-y-auto">
+        <div class="relative w-full max-w-md bg-white rounded-3xl border-2 border-sky-200 shadow-2xl p-4 sm:p-5 my-auto max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="closeCheckoutModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-sky-50 text-slate-700 font-black flex items-center justify-center">✕</button>
+            <h3 class="text-base font-extrabold text-slate-900 mb-2">💳 Thanh Toán Locket Store</h3>
+            <div id="ck-loyalty-notice" class="mb-3 px-3 py-2 rounded-2xl text-[11px] font-semibold border"></div>
+
+            <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-3 mb-3 space-y-2.5 text-xs sm:text-sm font-semibold">
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-600">Gói đã chọn:</span>
+                    <span id="ck-plan-name" class="font-extrabold text-[#1A73E8]">Vĩnh Viễn</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span id="ck-qty-label" class="text-slate-600">Số lượng tài khoản:</span>
+                    <div class="flex items-center gap-2 bg-white border border-sky-200 rounded-xl px-2 py-1">
+                        <button type="button" onclick="changeQuantity(-1)" class="w-6 h-6 rounded-lg bg-sky-50 text-slate-900 font-black flex items-center justify-center">−</button>
+                        <span id="ck-qty-val" class="w-7 text-center font-extrabold text-[#1A73E8] text-sm">1</span>
+                        <button type="button" onclick="changeQuantity(1)" class="w-6 h-6 rounded-lg bg-[#1A73E8] text-white font-black flex items-center justify-center">+</button>
+                    </div>
+                </div>
+
+                <div id="ck-addon-caption-box" class="bg-white border border-sky-200 rounded-xl p-2.5 space-y-2">
+                    <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="ck-with-caption" onchange="toggleAddonCaption()" class="w-4 h-4 accent-[#1A73E8] rounded">
+                            <div>
+                                <div class="text-xs font-bold text-slate-900">💬 Mua kèm gói Caption</div>
+                                <div class="text-[10px] font-medium text-pink-600">Ưu đãi 5.000đ/gói (tối đa 20 gói)</div>
+                            </div>
+                        </div>
+                        <span id="ck-addon-caption-price" class="text-xs font-bold text-[#1A73E8] bg-sky-50 px-2 py-0.5 rounded-full whitespace-nowrap">+5.000đ</span>
+                    </label>
+                    <div id="ck-addon-qty-row" class="hidden flex items-center justify-between pt-2 border-t border-sky-100">
+                        <span class="text-[11px] font-bold text-slate-700">Số lượng gói Caption (1–20):</span>
+                        <div class="flex items-center gap-2 bg-sky-50 border border-sky-200 rounded-xl px-2 py-0.5">
+                            <button type="button" onclick="changeAddonCaptionQty(-1)" class="w-6 h-6 rounded-lg bg-white text-slate-900 font-black flex items-center justify-center">−</button>
+                            <span id="ck-addon-qty-val" class="w-6 text-center font-extrabold text-pink-600 text-xs">1</span>
+                            <button type="button" onclick="changeAddonCaptionQty(1)" class="w-6 h-6 rounded-lg bg-pink-500 text-white font-black flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ck-caption-note-box" class="hidden bg-white border border-sky-300 rounded-xl p-2.5 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="ck-caption-text" class="text-[11px] font-bold text-slate-800">✍️ Ghi chú Caption (1 ghi chú là 1 dòng):</label>
+                        <span id="ck-caption-line-badge" class="text-[10px] font-bold text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full border border-pink-200 whitespace-nowrap">0 / 1 dòng</span>
+                    </div>
+                    <textarea id="ck-caption-text" rows="3" oninput="onModalCaptionNotesInput()"
+                        placeholder="Nhập nội dung ghi chú Caption, 1 ghi chú là 1 dòng..."
+                        class="w-full px-3 py-2 rounded-xl bg-sky-50/50 border border-sky-200 focus:border-[#1A73E8] focus:outline-none font-medium text-xs leading-relaxed resize-y"></textarea>
+                </div>
+
+                <div class="flex justify-between"><span class="text-slate-600">Tạm tính:</span><span id="ck-base-price">59.000đ</span></div>
+                <div id="ck-discount-row" class="hidden flex justify-between text-emerald-600 font-bold">
+                    <span>Giảm giá 10%:</span><span id="ck-discount-val">-5.900đ</span>
+                </div>
+                <div class="border-t border-sky-200 pt-1.5 flex justify-between items-center">
+                    <span class="font-extrabold text-slate-900">Tổng tiền chuyển khoản:</span>
+                    <span id="ck-final-price" class="text-xl font-black text-[#1A73E8]">59.000đ</span>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">🎟️ Mã giảm giá 10% (Tự động trừ tiền khi nhập đúng)</label>
+                    <input type="text" id="ck-coupon-code" oninput="autoCheckDiscountCode()" placeholder="Nhập mã giảm 10% (nếu có)..."
+                        class="w-full px-3.5 py-2 rounded-xl bg-sky-50/60 border border-sky-200 focus:border-[#1A73E8] focus:outline-none font-bold uppercase text-xs sm:text-sm">
+                    <p id="ck-coupon-msg" class="hidden text-[11px] font-semibold mt-1"></p>
+                </div>
+
+                <div class="bg-[#FFFDF5] border border-amber-300 rounded-2xl p-3 space-y-2.5">
+                    <div class="flex items-center gap-3">
+                        <img id="ck-qr-img" src="" alt="VietQR MB Bank" class="w-28 h-28 rounded-xl border border-amber-200 bg-white shrink-0 object-contain">
+                        <div class="text-[11px] sm:text-xs font-semibold text-slate-800 space-y-1 flex-1 min-w-0">
+                            <span class="inline-block bg-[#1A73E8] text-white px-2 py-0.5 rounded-full text-[10px] font-bold">🏦 MB Bank</span>
+                            <div class="font-extrabold text-slate-900 text-xs sm:text-sm">NGUYEN THI DONG THI</div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span>STK: <strong class="font-mono text-[#1A73E8] text-sm">1027032007</strong></span>
+                                <button type="button" onclick="copyPlain('1027032007')" class="px-2.5 py-1 rounded-lg bg-[#F9A818] text-slate-950 font-bold text-[10px] active:scale-95">📋 Copy STK</button>
+                                <button type="button" onclick="copyTransferNoteFromModal()" class="px-2.5 py-1 rounded-lg bg-sky-100 text-[#1565D8] font-bold text-[10px] active:scale-95">📋 Copy ND</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-800 mb-1">✍️ Nội dung chuyển khoản (Nhập Tên / ID Locket) <span class="text-rose-600">*</span></label>
+                        <div id="ck-locket-inputs-container" class="space-y-1.5"></div>
+                        <div class="mt-1.5 bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-rose-700 leading-snug">
+                            ⚠️ Khi chuyển khoản vui lòng ghi đúng tên tài khoản Locket vào nội dung chuyển khoản; không ghi nội dung chuyển khoản sẽ không được hoàn tiền dưới mọi hình thức.
+                        </div>
+                    </div>
+                </div>
+
+                <p id="ck-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
+                <button type="button" onclick="confirmUserTransferred()" class="w-full py-3 rounded-2xl bg-[#1A73E8] hover:brightness-105 text-white font-bold text-sm active:scale-95 transition">
+                    ✅ Tôi Đã Chuyển Khoản — Gửi Đơn
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST THÔNG BÁO -->
+    <div id="toast-box" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/95 text-white px-4 py-2.5 rounded-full border border-sky-400 shadow-lg text-xs font-bold whitespace-nowrap pointer-events-none">
+        <span id="toast-msg">Thông báo</span>
+    </div>
+
+    <script>
+        // Cấu hình Firebase Realtime Database
+        const FIREBASE_RTDB_URL = "https://dongthi7-default-rtdb.firebaseio.com";
+        const MEMORY_STORE = {};
+
+        // Bộ nhớ an toàn dự phòng khi trình duyệt chặn localStorage
+        function safeGetItem(k) {
+            try {
+                const v = localStorage.getItem(k);
+                if (v !== null) return v;
+            } catch (e) {}
+            return Object.prototype.hasOwnProperty.call(MEMORY_STORE, k) ? MEMORY_STORE[k] : null;
+        }
+        function safeSetItem(k, v) {
+            MEMORY_STORE[k] = v;
+            try { localStorage.setItem(k, v); } catch (e) {}
+        }
+        function safeRemoveItem(k) {
+            delete MEMORY_STORE[k];
+            try { localStorage.removeItem(k); } catch (e) {}
+        }
+
+        const STORAGE = {
+            USERS: 'locket_store_users_v22',
+            SESSION: 'locket_store_session_v22',
+            ORDERS: 'locket_store_orders_v22',
+            COUPONS: 'locket_store_coupons_v22',
+            ADMIN: 'locket_store_admin_v22',
+            GUEST_ORDER_IDS: 'locket_store_guest_orders_v22',
+            SAVED_LOCAL_ACCS: 'locket_store_saved_accs_v22',
+            PROMO_SEEN: 'locket_store_promo_seen_v22'
+        };
+
+        const BANK_CFG = {
+            bankCode: 'MB',
+            accountNo: '1027032007',
+            accountName: 'NGUYEN THI DONG THI'
+        };
+        const ADMIN_CREDS = {
+            phone: '0877022700',
+            pass: 'dongthi2703'
+        };
+        const PLANS = {
+            trial: { id: 'trial', name: 'Dùng thử 1 ngày (0đ)', price: 0 },
+            '1year': { id: '1year', name: 'Locket Gold iOS 1 năm', price: 39000 },
+            lifetime: { id: 'lifetime', name: 'Locket Gold iOS Vĩnh viễn', price: 59000 },
+            caption: { id: 'caption', name: 'Gói Caption', price: 7000 }
+        };
+        const ADDON_CAPTION_PRICE = 5000;
+        const MAX_CAPTION_QTY = 20;
+
+        const INITIAL_50_CODES = [
+            'LOCKET10A1','GOLD10B2','LOCKET10C3','GOLD10D4','LOCKET10E5','GOLD10F6','LOCKET10G7','GOLD10H8','LOCKET10J9','GOLD10K1',
+            'LOCKET10L2','GOLD10M3','LOCKET10N4','GOLD10P5','LOCKET10Q6','GOLD10R7','LOCKET10S8','GOLD10T9','LOCKET10U1','GOLD10V2',
+            'LOCKET10W3','GOLD10X4','LOCKET10Y5','GOLD10Z6','LOCKET10A7','GOLD10B8','LOCKET10C9','GOLD10D1','LOCKET10E2','LOCKET10F3',
+            'LOCKET10G4','GOLD10H5','LOCKET10J6','GOLD10K7','LOCKET10L8','GOLD10M9','LOCKET10N1','GOLD10P2','LOCKET10Q3','GOLD10R4',
+            'LOCKET10S5','GOLD10T6','LOCKET10U7','GOLD10V8','LOCKET10W9','LOCKET10X1','LOCKET10Y2','LOCKET10Z3','LOCKET10A4','LOCKET10B5'
+        ];
+
+        const DEFAULT_INSTALL_GUIDE = `Hướng dẫn cài đặt DNS (đăng nhập sẵn tài khoản Locket cần lên Gold):
+1. Chép link DNS mở ra Safari và bấm Cho phép tải cấu hình.
+2. Vào Cài đặt > Cài đặt chung > Quản lý VPN & Thiết bị > Cài đặt cấu hình DNS.
+3. Vào Cài đặt chung > Giới thiệu > Cài đặt tin cậy chứng nhận > Bật LOCKET PRIVATE CA.
+Lưu ý: Nếu chưa lên Gold, hãy xóa app Locket và tải lại từ App Store.`;
+
+        let cardCaptionQty = 1;
+        let ckState = {
+            planId: 'lifetime',
+            quantity: 1,
+            withCaption: false,
+            addonCaptionQty: 1,
+            appliedCoupon: null,
+            locketNames: ['']
+        };
+        let pendingAfterAuthAction = null;
+        let currentAdminOrderTab = 'pending';
+        let isSyncingNow = false;
+
+        // Tách từng dòng ghi chú Caption ("1 ghi chú là 1 dòng")
+        function parseCaptionLines(raw) {
+            return String(raw || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        }
+        function formatVND(n) {
+            return Number(n || 0).toLocaleString('vi-VN') + 'đ';
+        }
+        function escapeHTML(s) {
+            return String(s || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const txt = document.getElementById('toast-msg');
+            if (!box || !txt) return;
+            txt.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+        }
+
+        function copyPlain(text) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                showToast('📋 Đã sao chép: ' + text);
+            } catch (e) {
+                showToast('📋 Nội dung: ' + text);
+            }
+        }
+
+        // Cập nhật đếm dòng & số lượng Caption trên thẻ chính (tối đa 20)
+        function onCardCaptionNotesInput() {
+            const ta = document.getElementById('card-caption-notes');
+            const badge = document.getElementById('card-caption-line-count');
+            if (!ta || !badge) return;
+            const lines = parseCaptionLines(ta.value);
+            badge.textContent = `${lines.length} / ${MAX_CAPTION_QTY}`;
+            if (lines.length >= 1 && lines.length <= MAX_CAPTION_QTY) {
+                cardCaptionQty = lines.length;
+                document.getElementById('card-caption-qty').textContent = cardCaptionQty;
+            }
+        }
+
+        function changeCardCaptionQty(delta) {
+            const next = cardCaptionQty + delta;
+            if (next < 1 || next > MAX_CAPTION_QTY) return;
+            cardCaptionQty = next;
+            document.getElementById('card-caption-qty').textContent = cardCaptionQty;
+        }
+
+        function updateModalCaptionLineBadge() {
+            const ta = document.getElementById('ck-caption-text');
+            const badge = document.getElementById('ck-caption-line-badge');
+            if (!ta || !badge) return;
+            const lines = parseCaptionLines(ta.value);
+            const targetQty = ckState.planId === 'caption' ? ckState.quantity : ckState.addonCaptionQty;
+            badge.textContent = `${lines.length} / ${targetQty} dòng`;
+        }
+
+        function onModalCaptionNotesInput() {
+            const ta = document.getElementById('ck-caption-text');
+            if (!ta) return;
+            const lines = parseCaptionLines(ta.value);
+            if (lines.length >= 1 && lines.length <= MAX_CAPTION_QTY) {
+                if (ckState.planId === 'caption' && lines.length !== ckState.quantity) {
+                    ckState.quantity = lines.length;
+                    document.getElementById('ck-qty-val').textContent = ckState.quantity;
+                    updateCheckoutTotalsAndQR();
+                } else if (ckState.planId !== 'caption' && ckState.withCaption && lines.length !== ckState.addonCaptionQty) {
+                    ckState.addonCaptionQty = lines.length;
+                    document.getElementById('ck-addon-qty-val').textContent = ckState.addonCaptionQty;
+                    updateCheckoutTotalsAndQR();
+                }
+            }
+            updateModalCaptionLineBadge();
+        }
+
+        function copyTransferNoteFromModal() {
+            const note = getCombinedTransferContent();
+            if (!note) {
+                showToast('⚠️ Vui lòng nhập Tên / ID Locket trước!');
+                return;
+            }
+            copyPlain(note);
+        }
+
+        // Tạm ngưng tự vẽ lại bảng Admin khi đang nhập hoặc dán Link DNS
+        function isAdminCurrentlyTyping() {
+            const el = document.activeElement;
+            if (!el || !el.id) return false;
+            return el.id.startsWith('adm-dns-') || el.id.startsWith('adm-guide-');
+        }
+
+        async function pushNodeToFirebase(node, data) {
+            try {
+                await fetch(`${FIREBASE_RTDB_URL}/locket_store/${node}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+            } catch (e) {}
+        }
+
+        async function syncFromCloud(manual) {
+            if (isSyncingNow) return;
+            isSyncingNow = true;
+            try {
+                const res = await fetch(`${FIREBASE_RTDB_URL}/locket_store.json`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (data && typeof data === 'object') {
+                    if (Array.isArray(data.users)) safeSetItem(STORAGE.USERS, JSON.stringify(data.users));
+                    else if (getUsers().length) await pushNodeToFirebase('users', getUsers());
+
+                    if (Array.isArray(data.orders)) safeSetItem(STORAGE.ORDERS, JSON.stringify(data.orders));
+                    else if (getOrders().length) await pushNodeToFirebase('orders', getOrders());
+
+                    if (Array.isArray(data.coupons) && data.coupons.length) safeSetItem(STORAGE.COUPONS, JSON.stringify(data.coupons));
+                    else await pushNodeToFirebase('coupons', getCoupons());
+                } else {
+                    await fetch(`${FIREBASE_RTDB_URL}/locket_store.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            coupons: getCoupons(),
+                            users: getUsers(),
+                            orders: getOrders()
+                        })
+                    });
+                }
+                renderHeaderBars();
+                if (safeGetItem(STORAGE.ADMIN) === 'true' && !isAdminCurrentlyTyping()) {
+                    refreshAdminViews();
+                }
+                if (manual) showToast('🔄 Đã đồng bộ dữ liệu mới nhất!');
+            } catch (e) {
+                if (manual) showToast('⚠️ Đang hiển thị dữ liệu lưu tạm trên máy.');
+            } finally {
+                isSyncingNow = false;
+            }
+        }
+
+        function initDatabase() {
+            if (!safeGetItem(STORAGE.COUPONS)) {
+                safeSetItem(STORAGE.COUPONS, JSON.stringify(INITIAL_50_CODES.map(c => ({ code: c, used: false, usedBy: null }))));
+            }
+            if (!safeGetItem(STORAGE.USERS)) safeSetItem(STORAGE.USERS, JSON.stringify([]));
+            if (!safeGetItem(STORAGE.ORDERS)) safeSetItem(STORAGE.ORDERS, JSON.stringify([]));
+            if (!safeGetItem(STORAGE.GUEST_ORDER_IDS)) safeSetItem(STORAGE.GUEST_ORDER_IDS, JSON.stringify([]));
+            if (!safeGetItem(STORAGE.SAVED_LOCAL_ACCS)) safeSetItem(STORAGE.SAVED_LOCAL_ACCS, JSON.stringify([]));
+        }
+
+        function getUsers() { try { return JSON.parse(safeGetItem(STORAGE.USERS)) || []; } catch (e) { return []; } }
+        function saveUsers(a) { safeSetItem(STORAGE.USERS, JSON.stringify(a)); pushNodeToFirebase('users', a); }
+        function getOrders() { try { return JSON.parse(safeGetItem(STORAGE.ORDERS)) || []; } catch (e) { return []; } }
+        function saveOrders(a) { safeSetItem(STORAGE.ORDERS, JSON.stringify(a)); pushNodeToFirebase('orders', a); }
+        function getCoupons() { try { return JSON.parse(safeGetItem(STORAGE.COUPONS)) || []; } catch (e) { return []; } }
+        function saveCoupons(a) { safeSetItem(STORAGE.COUPONS, JSON.stringify(a)); pushNodeToFirebase('coupons', a); }
+        function getGuestOrderIds() { try { return JSON.parse(safeGetItem(STORAGE.GUEST_ORDER_IDS)) || []; } catch (e) { return []; } }
+        function addGuestOrderId(id) {
+            const l = getGuestOrderIds();
+            if (!l.includes(id)) {
+                l.unshift(id);
+                safeSetItem(STORAGE.GUEST_ORDER_IDS, JSON.stringify(l));
+            }
+        }
+        function getSessionUser() {
+            const u = safeGetItem(STORAGE.SESSION);
+            return u ? (getUsers().find(x => x.username.toLowerCase() === u.toLowerCase()) || null) : null;
+        }
+
+        function rememberLocalAccount(username, password) {
+            try {
+                const list = (JSON.parse(safeGetItem(STORAGE.SAVED_LOCAL_ACCS)) || []).filter(a => a.username.toLowerCase() !== username.toLowerCase());
+                list.unshift({ username, password });
+                safeSetItem(STORAGE.SAVED_LOCAL_ACCS, JSON.stringify(list.slice(0, 6)));
+            } catch (e) {}
+        }
+
+        // Modal Ưu đãi tích lũy 10 đơn -> mở thẳng Zalo Admin
+        function openPromoModal() {
+            const u = getSessionUser();
+            const c = u ? Number(u.loyalty || 0) : 0;
+            document.getElementById('promo-progress-label').textContent = u ? `Tài khoản ${u.username}:` : 'Đăng nhập để tích lũy đơn:';
+            document.getElementById('promo-progress-count').textContent = `${c} / 10 đơn đã duyệt`;
+            document.getElementById('promo-progress-bar').style.width = Math.min(100, Math.round((c / 10) * 100)) + '%';
+            const m = document.getElementById('promo-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closePromoModal() {
+            safeSetItem(STORAGE.PROMO_SEEN, '1');
+            const m = document.getElementById('promo-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function renderHeaderBars() {
+            const isAdmin = safeGetItem(STORAGE.ADMIN) === 'true';
+            const user = getSessionUser();
+            ['guest-bar', 'member-bar', 'admin-top-bar'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+            if (isAdmin) {
+                const el = document.getElementById('admin-top-bar');
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+            } else if (user) {
+                const el = document.getElementById('member-bar');
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+                document.getElementById('top-username').textContent = user.username;
+                document.getElementById('top-loyalty').textContent = `${user.loyalty || 0}/10 đơn`;
+            } else {
+                const el = document.getElementById('guest-bar');
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+            }
+            renderBottomCustomerOrders();
+        }
+
+        async function openAuthModal(tab, trialPrompt) {
+            await syncFromCloud(false);
+            switchAuthTab(tab || 'login');
+            const saved = (() => { try { return JSON.parse(safeGetItem(STORAGE.SAVED_LOCAL_ACCS)) || []; } catch (e) { return []; } })();
+            const box = document.getElementById('saved-accounts-box');
+            const list = document.getElementById('saved-accounts-list');
+            if (saved.length) {
+                box.classList.remove('hidden');
+                list.innerHTML = saved.map(u => `<button type="button" onclick="quickFillMember('${escapeHTML(u.username)}')" class="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-[#1A73E8] hover:text-white text-sky-900 font-bold text-[11px] border border-sky-200">👤 ${escapeHTML(u.username)}</button>`).join('');
+            } else {
+                box.classList.add('hidden');
+            }
+            document.getElementById('auth-notice-banner').classList.toggle('hidden', !trialPrompt);
+            const m = document.getElementById('auth-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeAuthModal() {
+            const m = document.getElementById('auth-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function quickFillMember(u) {
+            const acc = (JSON.parse(safeGetItem(STORAGE.SAVED_LOCAL_ACCS)) || []).find(x => x.username === u);
+            if (!acc) return;
+            document.getElementById('inp-login-user').value = acc.username;
+            document.getElementById('inp-login-pass').value = acc.password;
+        }
+        function switchAuthTab(tab) {
+            const isL = tab === 'login';
+            document.getElementById('form-login').classList.toggle('hidden', !isL);
+            document.getElementById('form-register').classList.toggle('hidden', isL);
+            document.getElementById('tab-login').className = isL ? 'flex-1 py-1.5 rounded-xl font-bold text-xs bg-white text-[#1A73E8] shadow-2xs' : 'flex-1 py-1.5 rounded-xl font-bold text-xs text-slate-600';
+            document.getElementById('tab-register').className = !isL ? 'flex-1 py-1.5 rounded-xl font-bold text-xs bg-white text-[#1A73E8] shadow-2xs' : 'flex-1 py-1.5 rounded-xl font-bold text-xs text-slate-600';
+        }
+        async function submitRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById('inp-reg-user').value.trim();
+            const password = document.getElementById('inp-reg-pass').value.trim();
+            const contact = document.getElementById('inp-reg-contact').value.trim();
+            const errEl = document.getElementById('err-register');
+            if (username.length < 3) {
+                errEl.textContent = 'Tên tài khoản tối thiểu 3 ký tự.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            await syncFromCloud(false);
+            const users = getUsers();
+            if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                errEl.textContent = 'Tên tài khoản đã tồn tại, vui lòng chọn tên khác.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            users.push({
+                username,
+                password,
+                contact: contact || 'Chưa cập nhật',
+                loyalty: 0,
+                trialUsed: false,
+                createdAt: new Date().toLocaleString('vi-VN')
+            });
+            saveUsers(users);
+            rememberLocalAccount(username, password);
+            safeSetItem(STORAGE.SESSION, username);
+            renderHeaderBars();
+            closeAuthModal();
+            showToast('🎉 Đăng ký thành công! Chào ' + username);
+            if (pendingAfterAuthAction === 'trial') {
+                pendingAfterAuthAction = null;
+                setTimeout(openTrialModal, 250);
+            }
+        }
+        async function submitLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('inp-login-user').value.trim();
+            const password = document.getElementById('inp-login-pass').value.trim();
+            const errEl = document.getElementById('err-login');
+            await syncFromCloud(false);
+            const user = getUsers().find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+            if (!user) {
+                errEl.textContent = 'Sai tên tài khoản hoặc mật khẩu!';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            rememberLocalAccount(user.username, user.password);
+            safeSetItem(STORAGE.SESSION, user.username);
+            renderHeaderBars();
+            closeAuthModal();
+            showToast('👋 Chào mừng ' + user.username + ' quay lại!');
+            if (pendingAfterAuthAction === 'trial') {
+                pendingAfterAuthAction = null;
+                setTimeout(openTrialModal, 250);
+            }
+        }
+        function logoutMember() {
+            safeRemoveItem(STORAGE.SESSION);
+            renderHeaderBars();
+            showToast('Đã đăng xuất tài khoản.');
+        }
+
+        // Dùng thử 1 ngày (0đ)
+        function openTrialModal() {
+            const u = getSessionUser();
+            if (!u) {
+                pendingAfterAuthAction = 'trial';
+                openAuthModal('register', true);
+                return;
+            }
+            document.getElementById('inp-trial-locket').value = '';
+            document.getElementById('err-trial-msg').classList.add('hidden');
+            document.getElementById('trial-user-subtitle').textContent = `Tài khoản: ${u.username} • Nhập Tên hoặc ID Locket để nhận Link DNS dùng thử 24h.`;
+            const m = document.getElementById('trial-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeTrialModal() {
+            const m = document.getElementById('trial-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        async function submitTrialRequest(e) {
+            e.preventDefault();
+            const u = getSessionUser();
+            if (!u) {
+                closeTrialModal();
+                openAuthModal('login', true);
+                return;
+            }
+            const raw = document.getElementById('inp-trial-locket').value.trim();
+            const errEl = document.getElementById('err-trial-msg');
+            if (!raw) {
+                errEl.textContent = 'Vui lòng nhập Tên hoặc ID Locket!';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            await syncFromCloud(false);
+            const orders = getOrders();
+            if (orders.some(o => o.planId === 'trial' && o.username.toLowerCase() === u.username.toLowerCase())) {
+                errEl.textContent = 'Tài khoản của bạn đã sử dụng lượt Dùng thử 1 ngày rồi!';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            const acc = raw.replace(/^https?:\/\/locket\.cam\//i, '').replace(/^@/, '');
+            const id = 'TR' + Math.floor(100000 + Math.random() * 900000);
+            orders.unshift({
+                id,
+                username: u.username,
+                isMember: true,
+                planId: 'trial',
+                planName: 'Dùng thử 1 ngày (0đ)',
+                withCaption: false,
+                captionQty: 0,
+                captionLines: [],
+                quantity: 1,
+                locketAccount: acc,
+                finalAmount: 0,
+                status: 'pending',
+                dnsLink: '',
+                installGuide: DEFAULT_INSTALL_GUIDE,
+                dnsConfirmed: false,
+                createdAt: new Date().toLocaleString('vi-VN')
+            });
+            saveOrders(orders);
+            renderBottomCustomerOrders();
+            if (safeGetItem(STORAGE.ADMIN) === 'true') refreshAdminViews();
+            closeTrialModal();
+            showToast(`⚡ Đã gửi đơn Dùng thử (#${id})!`);
+            document.getElementById('customer-orders-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Thanh toán MB Bank, Caption (tối đa 20 gói) & Mã giảm giá 10%
+        function openCheckoutModal(planId, initialQty) {
+            const plan = PLANS[planId] || PLANS.lifetime;
+            const cardNotes = (document.getElementById('card-caption-notes')?.value || '').trim();
+            const cardLines = parseCaptionLines(cardNotes);
+            let qty = 1;
+            if (plan.id === 'caption') {
+                qty = cardLines.length >= 1
+                    ? Math.min(MAX_CAPTION_QTY, cardLines.length)
+                    : Math.min(MAX_CAPTION_QTY, Math.max(1, Number(initialQty) || cardCaptionQty || 1));
+            }
+
+            ckState = {
+                planId: plan.id,
+                quantity: qty,
+                withCaption: false,
+                addonCaptionQty: 1,
+                appliedCoupon: null,
+                locketNames: ['']
+            };
+            const u = getSessionUser();
+            const notice = document.getElementById('ck-loyalty-notice');
+            if (u) {
+                notice.className = 'mb-3 px-3 py-2 rounded-2xl text-[11px] font-semibold border bg-emerald-50 border-emerald-200 text-emerald-900';
+                notice.textContent = `✅ Tài khoản "${u.username}" (${u.loyalty || 0}/10 đơn) — Đơn duyệt xong sẽ được cộng tích lũy.`;
+            } else {
+                notice.className = 'mb-3 px-3 py-2 rounded-2xl text-[11px] font-semibold border bg-amber-50 border-amber-200 text-amber-900';
+                notice.textContent = '💡 Đơn vãng lai (chưa đăng nhập) vẫn mua bình thường nhưng không tích lũy mốc 10 đơn.';
+            }
+
+            document.getElementById('ck-plan-name').textContent = plan.name;
+            document.getElementById('ck-qty-label').textContent = plan.id === 'caption' ? 'Số lượng gói Caption (tối đa 20):' : 'Số lượng tài khoản Locket:';
+            document.getElementById('ck-coupon-code').value = '';
+            document.getElementById('ck-coupon-msg').classList.add('hidden');
+            document.getElementById('ck-error-msg').classList.add('hidden');
+
+            const addonBox = document.getElementById('ck-addon-caption-box');
+            const addonCheck = document.getElementById('ck-with-caption');
+            const addonQtyRow = document.getElementById('ck-addon-qty-row');
+            const noteBox = document.getElementById('ck-caption-note-box');
+            const modalInput = document.getElementById('ck-caption-text');
+
+            if (plan.id === 'caption') {
+                addonBox.classList.add('hidden');
+                addonCheck.checked = false;
+                addonQtyRow.classList.add('hidden');
+                noteBox.classList.remove('hidden');
+                modalInput.value = cardNotes;
+            } else {
+                addonBox.classList.remove('hidden');
+                addonCheck.checked = false;
+                addonQtyRow.classList.add('hidden');
+                document.getElementById('ck-addon-qty-val').textContent = '1';
+                noteBox.classList.add('hidden');
+                modalInput.value = '';
+            }
+            renderLocketInputs();
+            updateCheckoutTotalsAndQR();
+            updateModalCaptionLineBadge();
+            const m = document.getElementById('checkout-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeCheckoutModal() {
+            const m = document.getElementById('checkout-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function toggleAddonCaption() {
+            ckState.withCaption = Boolean(document.getElementById('ck-with-caption')?.checked);
+            document.getElementById('ck-addon-qty-row')?.classList.toggle('hidden', !ckState.withCaption);
+            document.getElementById('ck-caption-note-box')?.classList.toggle('hidden', !ckState.withCaption && ckState.planId !== 'caption');
+            updateCheckoutTotalsAndQR();
+            updateModalCaptionLineBadge();
+        }
+        function changeAddonCaptionQty(d) {
+            const n = ckState.addonCaptionQty + d;
+            if (n < 1 || n > MAX_CAPTION_QTY) return;
+            ckState.addonCaptionQty = n;
+            document.getElementById('ck-addon-qty-val').textContent = n;
+            updateCheckoutTotalsAndQR();
+            updateModalCaptionLineBadge();
+        }
+        function changeQuantity(d) {
+            const max = ckState.planId === 'caption' ? MAX_CAPTION_QTY : 10;
+            const n = ckState.quantity + d;
+            if (n < 1 || n > max) return;
+            ckState.quantity = n;
+            if (ckState.planId === 'caption') {
+                ckState.locketNames = [ckState.locketNames[0] || ''];
+            } else {
+                while (ckState.locketNames.length < n) ckState.locketNames.push('');
+                ckState.locketNames = ckState.locketNames.slice(0, n);
+            }
+            renderLocketInputs();
+            updateCheckoutTotalsAndQR();
+            updateModalCaptionLineBadge();
+        }
+        function renderLocketInputs() {
+            document.getElementById('ck-qty-val').textContent = ckState.quantity;
+            const box = document.getElementById('ck-locket-inputs-container');
+            if (ckState.planId === 'caption') {
+                box.innerHTML = `<div class="flex items-center gap-1.5"><span class="text-[11px] font-bold text-slate-700 w-14 shrink-0">Locket:</span><input type="text" value="${escapeHTML(ckState.locketNames[0] || '')}" oninput="ckState.locketNames[0]=this.value;updateCheckoutTotalsAndQR()" placeholder="Nhập Tên / ID Locket nhận ${ckState.quantity} gói Caption..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 focus:border-[#1A73E8] focus:outline-none font-semibold text-xs sm:text-sm"></div>`;
+                return;
+            }
+            box.innerHTML = ckState.locketNames.map((v, i) => `<div class="flex items-center gap-1.5"><span class="text-[11px] font-bold text-slate-700 w-14 shrink-0">Acc #${i + 1}:</span><input type="text" value="${escapeHTML(v)}" oninput="ckState.locketNames[${i}]=this.value;updateCheckoutTotalsAndQR()" placeholder="Nhập Tên / ID Locket thứ ${i + 1}..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 focus:border-[#1A73E8] focus:outline-none font-semibold text-xs sm:text-sm"></div>`).join('');
+        }
+        function autoCheckDiscountCode() {
+            const code = document.getElementById('ck-coupon-code').value.trim().toUpperCase();
+            const msg = document.getElementById('ck-coupon-msg');
+            if (!code) {
+                ckState.appliedCoupon = null;
+                msg.classList.add('hidden');
+                updateCheckoutTotalsAndQR();
+                return;
+            }
+            const found = getCoupons().find(c => c.code === code);
+            if (!found) {
+                ckState.appliedCoupon = null;
+                msg.textContent = '❌ Mã giảm giá không tồn tại.';
+                msg.className = 'text-[11px] font-semibold mt-1 text-rose-600';
+                msg.classList.remove('hidden');
+            } else if (found.used) {
+                ckState.appliedCoupon = null;
+                msg.textContent = '⚠️ Mã giảm giá này đã được sử dụng.';
+                msg.className = 'text-[11px] font-semibold mt-1 text-rose-600';
+                msg.classList.remove('hidden');
+            } else {
+                ckState.appliedCoupon = found.code;
+                msg.textContent = '🎉 Áp dụng thành công mã ' + found.code + ' — Giảm 10%.';
+                msg.className = 'text-[11px] font-bold mt-1 text-emerald-600';
+                msg.classList.remove('hidden');
+            }
+            updateCheckoutTotalsAndQR();
+        }
+        function getCombinedTransferContent() {
+            return ckState.locketNames
+                .map(n => n.trim().replace(/^https?:\/\/locket\.cam\//i, '').replace(/^@/, ''))
+                .filter(Boolean)
+                .join(' ');
+        }
+        function updateCheckoutTotalsAndQR() {
+            const plan = PLANS[ckState.planId] || PLANS.lifetime;
+            const addonTotal = (plan.id !== 'caption' && ckState.withCaption) ? ADDON_CAPTION_PRICE * ckState.addonCaptionQty : 0;
+            const badge = document.getElementById('ck-addon-caption-price');
+            if (badge) badge.textContent = '+' + formatVND(ADDON_CAPTION_PRICE * ckState.addonCaptionQty);
+            const base = (plan.price * ckState.quantity) + addonTotal;
+            const disc = ckState.appliedCoupon ? Math.round(base * 0.1) : 0;
+            const final = base - disc;
+            document.getElementById('ck-base-price').textContent = formatVND(base);
+            document.getElementById('ck-discount-row').classList.toggle('hidden', disc <= 0);
+            if (disc > 0) document.getElementById('ck-discount-val').textContent = '-' + formatVND(disc);
+            document.getElementById('ck-final-price').textContent = formatVND(final);
+            const addInfo = getCombinedTransferContent() || 'TEN LOCKET';
+            document.getElementById('ck-qr-img').src = `https://img.vietqr.io/image/${BANK_CFG.bankCode}-${BANK_CFG.accountNo}-compact2.png?amount=${final}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent(BANK_CFG.accountName)}`;
+            return { finalAmount: final };
+        }
+        async function confirmUserTransferred() {
+            const errEl = document.getElementById('ck-error-msg');
+            const trimmed = ckState.locketNames.map(n => n.trim());
+            for (let i = 0; i < trimmed.length; i++) {
+                if (!trimmed[i]) {
+                    errEl.textContent = ckState.planId === 'caption'
+                        ? '⚠️ Vui lòng nhập Tên / ID Locket nhận gói Caption!'
+                        : `⚠️ Vui lòng nhập Tên Locket cho Acc #${i + 1}!`;
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+            }
+            errEl.classList.add('hidden');
+            const plan = PLANS[ckState.planId] || PLANS.lifetime;
+            const { finalAmount } = updateCheckoutTotalsAndQR();
+            const u = getSessionUser();
+            const transferNote = trimmed.map(n => n.replace(/^https?:\/\/locket\.cam\//i, '').replace(/^@/, '')).join(' ');
+            const hasAddon = (plan.id !== 'caption' && ckState.withCaption);
+            const capQty = plan.id === 'caption' ? ckState.quantity : (hasAddon ? ckState.addonCaptionQty : 0);
+            const needNote = (plan.id === 'caption' || hasAddon);
+            const rawNote = needNote ? document.getElementById('ck-caption-text').value.trim() : '';
+            const lines = needNote ? parseCaptionLines(rawNote) : [];
+            if (needNote && lines.length > MAX_CAPTION_QTY) {
+                errEl.textContent = `⚠️ Tối đa ${MAX_CAPTION_QTY} dòng ghi chú Caption!`;
+                errEl.classList.remove('hidden');
+                return;
+            }
+            await syncFromCloud(false);
+            if (ckState.appliedCoupon) {
+                const coupons = getCoupons();
+                const idx = coupons.findIndex(c => c.code === ckState.appliedCoupon && !c.used);
+                if (idx !== -1) {
+                    coupons[idx].used = true;
+                    coupons[idx].usedBy = u ? u.username : transferNote;
+                    saveCoupons(coupons);
+                } else {
+                    errEl.textContent = '⚠️ Mã giảm giá vừa hết hạn!';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+            }
+            const id = 'LK' + Math.floor(100000 + Math.random() * 900000);
+            let title = plan.name;
+            if (plan.id === 'caption') title = `${ckState.quantity} Gói Caption`;
+            else if (hasAddon) title = `${plan.name} + ${ckState.addonCaptionQty} Gói Caption`;
+
+            const orders = getOrders();
+            orders.unshift({
+                id,
+                username: u ? u.username : 'Khách vãng lai',
+                isMember: Boolean(u),
+                planId: plan.id,
+                planName: title,
+                withCaption: needNote,
+                captionQty: capQty,
+                captionLines: lines,
+                quantity: ckState.quantity,
+                locketAccount: transferNote,
+                couponCode: ckState.appliedCoupon,
+                finalAmount,
+                status: 'pending',
+                dnsLink: '',
+                installGuide: DEFAULT_INSTALL_GUIDE,
+                dnsConfirmed: false,
+                createdAt: new Date().toLocaleString('vi-VN')
+            });
+            saveOrders(orders);
+            if (!u) addGuestOrderId(id);
+            renderBottomCustomerOrders();
+            if (safeGetItem(STORAGE.ADMIN) === 'true') refreshAdminViews();
+            closeCheckoutModal();
+            showToast(`✅ Đã gửi đơn #${id} — Theo dõi trạng thái ở cuối trang!`);
+            document.getElementById('customer-orders-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderBottomCustomerOrders() {
+            const u = getSessionUser();
+            const badge = document.getElementById('bottom-order-badge');
+            const info = document.getElementById('bottom-loyalty-info');
+            const list = document.getElementById('bottom-orders-list');
+            if (!list) return;
+            const all = getOrders();
+            let mine = [];
+            if (u) {
+                badge.classList.remove('hidden');
+                badge.textContent = `Tích lũy: ${u.loyalty || 0}/10 đơn`;
+                info.textContent = `Tài khoản: ${u.username} • Tích lũy ${u.loyalty || 0}/10 đơn (nhận mã giảm 10% qua Zalo Admin).`;
+                mine = all.filter(o => o.username.toLowerCase() === u.username.toLowerCase());
+            } else {
+                badge.classList.add('hidden');
+                info.textContent = 'Đơn vãng lai vẫn mua bình thường nhưng không tích lũy 10 đơn; đơn đặt trên thiết bị này hiện bên dưới.';
+                const gIds = getGuestOrderIds();
+                mine = all.filter(o => gIds.includes(o.id));
+            }
+            if (!mine.length) {
+                list.innerHTML = `<div class="text-center py-5 bg-sky-50/60 rounded-2xl border border-sky-100 text-xs font-semibold text-sky-700">Chưa có đơn hàng nào, hãy chọn gói dịch vụ ở trên để đặt nhé.</div>`;
+                return;
+            }
+            list.innerHTML = mine.map(o => {
+                const ok = o.status === 'approved';
+                const lines = Array.isArray(o.captionLines) ? o.captionLines : [];
+                return `<div class="rounded-2xl border ${ok ? 'bg-sky-50/80 border-sky-300' : 'bg-sky-50/50 border-sky-200'} p-3 text-xs space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono font-extrabold text-slate-900 bg-white px-2 py-0.5 rounded-lg border border-sky-200">#${o.id}</span>
+                            <span class="font-bold text-[#1A73E8]">${escapeHTML(o.planName)}</span>
+                            <span class="text-slate-800 font-semibold">Locket: <strong class="text-[#1A73E8]">${escapeHTML(o.locketAccount)}</strong></span>
+                            <span class="font-extrabold text-slate-900">${formatVND(o.finalAmount)}</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full font-bold text-[11px] ${ok ? 'bg-[#1A73E8] text-white' : 'bg-amber-100 text-amber-900 border border-amber-300'}">${ok ? '✅ Đã duyệt' : '⏳ Chờ duyệt'}</span>
+                    </div>
+                    ${lines.length ? `<div class="bg-white border border-sky-200 rounded-xl px-2.5 py-2 text-[11px]"><div class="font-bold text-slate-700 mb-1">💬 Ghi chú Caption (${lines.length} dòng):</div><ol class="list-decimal list-inside space-y-0.5 font-semibold text-slate-800">${lines.map(l => `<li>${escapeHTML(l)}</li>`).join('')}</ol></div>` : ''}
+                    ${ok ? `<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-sky-200 rounded-xl px-3 py-2">
+                        <div class="flex items-center gap-2 min-w-0 flex-1"><span class="font-bold text-[#1A73E8] shrink-0">🔗 Link DNS:</span><span class="font-mono font-bold text-slate-900 truncate">${escapeHTML(o.dnsLink)}</span></div>
+                        <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+                            <button type="button" onclick="copyPlain('${escapeHTML(o.dnsLink)}')" class="px-2.5 py-1 rounded-lg bg-[#1A73E8] text-white font-bold text-[11px]">Copy Link DNS</button>
+                            <a href="${escapeHTML(o.dnsLink)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[11px]">Mở Link DNS</a>
+                            <button type="button" onclick="document.getElementById('cust-guide-${o.id}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 font-semibold text-[11px] border border-sky-200">📖 Hướng dẫn</button>
+                        </div>
+                    </div>
+                    <div id="cust-guide-${o.id}" class="hidden bg-white border border-sky-200 rounded-xl p-2.5"><pre class="whitespace-pre-wrap font-sans text-[11px] font-medium text-slate-800 leading-relaxed">${escapeHTML(o.installGuide || DEFAULT_INSTALL_GUIDE)}</pre></div>` : ''}
+                </div>`;
+            }).join('');
+        }
+
+        // Quản trị Admin
+        function scrollToAdminSection() {
+            document.getElementById('admin-bottom-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+        function openAdminSectionOrModal() {
+            if (safeGetItem(STORAGE.ADMIN) === 'true') {
+                scrollToAdminSection();
+                return;
+            }
+            document.getElementById('err-admin-login').classList.add('hidden');
+            const m = document.getElementById('admin-login-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeAdminLoginModal() {
+            const m = document.getElementById('admin-login-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function submitAdminLogin(e) {
+            e.preventDefault();
+            const phone = document.getElementById('inp-admin-phone').value.trim();
+            const pass = document.getElementById('inp-admin-pass').value.trim();
+            if (phone === ADMIN_CREDS.phone && pass === ADMIN_CREDS.pass) {
+                safeSetItem(STORAGE.ADMIN, 'true');
+                closeAdminLoginModal();
+                syncAdminBottomUI();
+                showToast('🛡️ Đăng nhập Admin thành công!');
+                setTimeout(scrollToAdminSection, 250);
+            } else {
+                const err = document.getElementById('err-admin-login');
+                err.textContent = 'Sai SĐT hoặc mật khẩu Admin!';
+                err.classList.remove('hidden');
+            }
+        }
+        function logoutAdmin() {
+            safeRemoveItem(STORAGE.ADMIN);
+            syncAdminBottomUI();
+            showToast('Đã đăng xuất Admin.');
+        }
+        function syncAdminBottomUI() {
+            const isA = safeGetItem(STORAGE.ADMIN) === 'true';
+            document.getElementById('admin-bottom-section')?.classList.toggle('hidden', !isA);
+            renderHeaderBars();
+            if (isA) switchAdminTab('pending');
+        }
+        function updateAdminOrderCounters() {
+            const all = getOrders();
+            document.getElementById('cnt-pending').textContent = all.filter(o => o.status !== 'approved').length;
+            document.getElementById('cnt-approved').textContent = all.filter(o => o.status === 'approved').length;
+        }
+        function refreshAdminViews() {
+            updateAdminOrderCounters();
+            renderAdminOrders(currentAdminOrderTab);
+            renderAdminUsers();
+            renderAdminCoupons();
+        }
+        function switchAdminTab(tab) {
+            updateAdminOrderCounters();
+            const isOrd = (tab === 'pending' || tab === 'approved');
+            if (isOrd) currentAdminOrderTab = tab;
+            document.getElementById('apanel-orders').classList.toggle('hidden', !isOrd);
+            document.getElementById('admin-color-legend').classList.toggle('hidden', !isOrd);
+            document.getElementById('apanel-coupons').classList.toggle('hidden', tab !== 'coupons');
+            document.getElementById('apanel-users').classList.toggle('hidden', tab !== 'users');
+            if (isOrd) {
+                document.getElementById('admin-section-heading').textContent = tab === 'pending'
+                    ? '⏳ Đơn Chưa Duyệt — Dán Link DNS và bấm Duyệt & Gửi DNS'
+                    : '✅ Đơn Đã Duyệt — Quản lý Link DNS đã cấp';
+                renderAdminOrders(tab);
+            } else if (tab === 'users') {
+                renderAdminUsers();
+            } else if (tab === 'coupons') {
+                renderAdminCoupons();
+            }
+        }
+        async function pasteDnsIntoInput(id) {
+            const el = document.getElementById('adm-dns-' + id);
+            if (!el) return;
+            el.focus();
+            try {
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const txt = await navigator.clipboard.readText();
+                    if (txt && txt.trim()) {
+                        el.value = txt.trim();
+                        showToast('📋 Đã dán Link DNS!');
+                        return;
+                    }
+                }
+            } catch (e) {}
+            showToast('👆 Chạm giữ vào ô Link DNS rồi chọn "Dán" nhé.');
+        }
+        function renderAdminOrders(filter) {
+            updateAdminOrderCounters();
+            const orders = getOrders().filter(o => filter === 'approved' ? o.status === 'approved' : o.status !== 'approved');
+            const list = document.getElementById('admin-orders-list');
+            if (!orders.length) {
+                list.innerHTML = `<div class="text-center py-6 bg-sky-50/60 rounded-2xl border border-sky-200 text-xs font-semibold text-sky-700">${filter === 'approved' ? 'Chưa có đơn đã duyệt.' : 'Không có đơn chờ duyệt.'}</div>`;
+                return;
+            }
+            list.innerHTML = orders.map(o => {
+                const isTrial = o.planId === 'trial';
+                const isApp = o.status === 'approved';
+                const lines = Array.isArray(o.captionLines) ? o.captionLines : [];
+                return `<div class="${isTrial ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'} border rounded-2xl p-2.5 text-xs space-y-2">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+                            <span class="font-mono font-extrabold text-slate-900">#${o.id}</span>
+                            <span class="px-1.5 py-0.5 rounded ${isTrial ? 'bg-emerald-600 text-white' : 'bg-[#F9A818] text-slate-950'} font-bold text-[10px]">${isTrial ? 'DÙNG THỬ 0Đ' : 'KHÁCH MUA'}</span>
+                            <span class="px-2 py-0.5 rounded bg-white text-slate-800 font-semibold border border-sky-200">TK: ${escapeHTML(o.username)}</span>
+                            <span class="font-bold text-[#1A73E8]">${escapeHTML(o.planName)}${o.captionQty ? ` (${o.captionQty} gói Caption)` : ''}</span>
+                            <span class="font-extrabold text-slate-900">${formatVND(o.finalAmount)}</span>
+                            <span class="font-semibold text-slate-800">Locket: <strong class="text-[#1A73E8]">${escapeHTML(o.locketAccount)}</strong></span>
+                            <span class="text-[10px] font-medium text-slate-500">🕒 ${escapeHTML(o.createdAt || '')}</span>
+                        </div>
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
+                            <input type="text" id="adm-dns-${o.id}" value="${escapeHTML(o.dnsLink || '')}" placeholder="Nhập hoặc dán Link DNS..." class="w-full sm:w-44 px-2.5 py-1.5 rounded-xl bg-white border-2 border-sky-300 focus:border-[#1A73E8] focus:outline-none font-mono text-[11px] font-semibold">
+                            <button type="button" onclick="pasteDnsIntoInput('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-sky-100 text-[#1565D8] border border-sky-300 font-bold text-[11px] whitespace-nowrap">📋 Dán</button>
+                            <button type="button" onclick="approveCustomerOrder('${o.id}')" class="px-3 py-1.5 rounded-xl ${isApp ? 'bg-[#1A73E8]' : 'bg-emerald-600'} text-white font-bold text-[11px] whitespace-nowrap">${isApp ? '🔄 Cập nhật DNS' : '✅ Duyệt & Gửi DNS'}</button>
+                            <button type="button" onclick="deleteCustomerOrder('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500 text-white font-bold text-[11px] whitespace-nowrap">🗑️ Xóa</button>
+                        </div>
+                    </div>
+                    ${lines.length ? `<div class="bg-white/95 border border-sky-200 rounded-xl px-2.5 py-1.5 text-[11px]"><span class="font-bold text-pink-700">💬 Ghi chú Caption (${lines.length} dòng):</span><ol class="list-decimal list-inside mt-0.5 font-semibold text-slate-800">${lines.map(l => `<li>${escapeHTML(l)}</li>`).join('')}</ol></div>` : ''}
+                </div>`;
+            }).join('');
+        }
+        function approveCustomerOrder(id) {
+            const inp = document.getElementById('adm-dns-' + id);
+            const dns = inp ? inp.value.trim() : '';
+            if (!dns) {
+                showToast('⚠️ Vui lòng dán Link DNS trước khi duyệt!');
+                inp?.focus();
+                return;
+            }
+            const orders = getOrders();
+            const idx = orders.findIndex(o => o.id === id);
+            if (idx === -1) return;
+            const wasApp = orders[idx].status === 'approved';
+            orders[idx].status = 'approved';
+            orders[idx].dnsLink = dns;
+            saveOrders(orders);
+            if (!wasApp && orders[idx].isMember && orders[idx].planId !== 'trial' && orders[idx].username !== 'Khách vãng lai') {
+                const users = getUsers();
+                const uIdx = users.findIndex(u => u.username.toLowerCase() === orders[idx].username.toLowerCase());
+                if (uIdx !== -1) {
+                    users[uIdx].loyalty = (users[uIdx].loyalty || 0) + 1;
+                    saveUsers(users);
+                }
+            }
+            document.activeElement?.blur();
+            renderHeaderBars();
+            refreshAdminViews();
+            showToast(`✅ Đã duyệt đơn #${id}!`);
+        }
+        function deleteCustomerOrder(id) {
+            saveOrders(getOrders().filter(o => o.id !== id));
+            renderBottomCustomerOrders();
+            refreshAdminViews();
+            showToast(`🗑️ Đã xóa đơn #${id}`);
+        }
+        function renderAdminCoupons() {
+            const coupons = getCoupons();
+            const avail = coupons.filter(c => !c.used).length;
+            document.getElementById('admin-coupon-summary').textContent = `Còn dùng: ${avail}/50 mã • Đã dùng: ${50 - avail}/50 mã`;
+            document.getElementById('admin-coupons-grid').innerHTML = coupons.map(c => `<div class="p-2 rounded-xl border ${c.used ? 'bg-slate-100 border-slate-200 opacity-65' : 'bg-white border-sky-200'} flex flex-col gap-1"><div class="flex items-center justify-between"><span class="font-mono font-extrabold text-[11px] ${c.used ? 'line-through text-slate-500' : 'text-[#1A73E8]'}">${c.code}</span><span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${c.used ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${c.used ? 'Đã dùng' : 'Còn dùng'}</span></div>${c.used ? `<div class="text-[9px] text-slate-500 truncate">Dùng bởi: ${escapeHTML(c.usedBy || '')}</div>` : `<button type="button" onclick="copyPlain('${c.code}')" class="w-full py-1 rounded-lg bg-sky-50 hover:bg-[#1A73E8] hover:text-white text-sky-900 font-bold text-[10px]">Copy mã</button>`}</div>`).join('');
+        }
+        function regenerateRandomCoupons() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            const set = new Set();
+            const list = [];
+            while (list.length < 50) {
+                let c = 'LOCKET10' + chars[Math.floor(Math.random() * chars.length)] + chars[Math.floor(Math.random() * chars.length)];
+                if (!set.has(c)) {
+                    set.add(c);
+                    list.push({ code: c, used: false, usedBy: null });
+                }
+            }
+            saveCoupons(list);
+            renderAdminCoupons();
+            showToast('🔄 Đã tạo mới 50 mã giảm 10%!');
+        }
+        function renderAdminUsers() {
+            const users = getUsers();
+            const box = document.getElementById('apanel-users');
+            if (!users.length) {
+                box.innerHTML = `<div class="text-center py-6 text-xs font-semibold text-sky-700">Chưa có thành viên nào đăng ký.</div>`;
+                return;
+            }
+            box.innerHTML = users.map(u => {
+                const c = u.loyalty || 0;
+                const ok = c >= 10;
+                return `<div class="bg-sky-50/70 border ${ok ? 'border-amber-400' : 'border-sky-200'} rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="font-bold text-slate-900">👤 ${escapeHTML(u.username)}</span>
+                        <span class="font-semibold text-slate-700">🔑 MK: <span class="font-mono font-extrabold text-[#1A73E8]">${escapeHTML(u.password)}</span></span>
+                        <span class="text-[11px] text-slate-600">📞 ${escapeHTML(u.contact || '')}</span>
+                        <span class="font-bold ${ok ? 'text-amber-600' : 'text-[#1A73E8]'}">Tiến độ: ${c}/10 đơn ${ok ? '🎉' : ''}</span>
+                    </div>
+                    <button type="button" onclick="resetUserLoyalty('${escapeHTML(u.username)}')" ${!ok ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl font-bold text-[11px] ${ok ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">🎁 Trừ 10 đơn</button>
+                </div>`;
+            }).join('');
+        }
+        function resetUserLoyalty(username) {
+            const users = getUsers();
+            const idx = users.findIndex(u => u.username === username);
+            if (idx === -1 || (users[idx].loyalty || 0) < 10) return;
+            users[idx].loyalty -= 10;
+            saveUsers(users);
+            renderHeaderBars();
+            renderAdminUsers();
+            showToast(`✅ Đã trừ 10 đơn tích lũy cho ${username}!`);
+        }
+
+        // Khởi tạo ứng dụng và đồng bộ Firebase Realtime Database
+        initDatabase();
+        renderHeaderBars();
+        syncAdminBottomUI();
+        if (!safeGetItem(STORAGE.PROMO_SEEN)) openPromoModal();
+        syncFromCloud(false);
+        setInterval(() => {
+            if (!document.hidden) syncFromCloud(false);
+        }, 3000);
+    </script>
+</body>
+</html>
